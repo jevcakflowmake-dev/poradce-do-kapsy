@@ -9,11 +9,11 @@ export default function CtaSection() {
   return (
     <section data-mereni-videno="sekce_zaver" className="bg-navy text-cream py-20 md:py-28 textura-navy">
       <div className="max-w-8xl mx-auto px-6 md:px-10 lg:px-16 xl:px-20">
-        <div className="max-w-3xl">
-          <h2 className="font-display text-h2 text-cream text-balance">
-            Finanční poradce, kterého máte v mobilu.
+        <div className="mx-auto max-w-4xl text-center">
+          <h2 className="font-display text-h2 md:text-display text-cream text-balance">
+            Finanční poradce, <span className="zvyrazneni">kterého máte</span> v&nbsp;mobilu.
           </h2>
-          <p className="mt-6 text-lead text-cream/80">
+          <p className="mx-auto mt-6 max-w-2xl text-lead text-cream/80 text-pretty">
             Vyplníte analýzu za 15 minut, do 48 hodin dostanete návrh na míru. Bez schůzek, bez tlaku.
           </p>
           <div className="mt-8">

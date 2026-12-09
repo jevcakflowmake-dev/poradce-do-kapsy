@@ -55,6 +55,11 @@
   --text-display: clamp(2.75rem, 6.5vw, 4.5rem);
   --text-display--line-height: 1.04;
   --text-display--letter-spacing: -0.03em;
+  /* Obří nadpis úvodní stránky (hero, 0 Kč). Na 375 px 44 px, ať se
+     „poradce,“ vejde na řádek, na širokém monitoru 104 px. */
+  --text-mega: clamp(2.75rem, 8vw, 6.5rem);
+  --text-mega--line-height: 1.14;
+  --text-mega--letter-spacing: -0.04em;
   --text-h2: clamp(1.875rem, 3.6vw, 2.75rem);
   --text-h2--line-height: 1.1;
   --text-h2--letter-spacing: -0.02em;
@@ -123,6 +128,19 @@ body {
   -webkit-text-stroke: 1px rgba(15, 42, 68, 0.28);
 }
 
+
+/* Zvýrazněná část nadpisu: mátový blok s navy textem (kontrast 5,6:1).
+   Rozměry v em, ať drží poměr k nadpisu v každé velikosti. Nezalamuje se:
+   blok přes dva řádky zakrýval čárku na řádku nad sebou. */
+.zvyrazneni {
+  background: var(--color-mint);
+  color: var(--color-navy);
+  padding: 0 0.14em 0.04em;
+  border-radius: 0.14em;
+  white-space: nowrap;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
 
 /* Jemná struktura na tmavých plochách (hero, ceník, závěrečné CTA).
    Náhrada za generovanou fotku v pozadí — nic se nestahuje a na mobilu

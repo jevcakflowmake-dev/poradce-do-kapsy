@@ -42,21 +42,17 @@ const HODNOTY = [
 
 export default function ValuesSection() {
   return (
-    <section id="hodnoty" data-mereni-videno="sekce_hodnoty" className="bg-surface py-20 md:py-28 scroll-mt-28">
+    <section id="hodnoty" data-mereni-videno="sekce_hodnoty" className="bg-surface py-20 md:py-32 scroll-mt-28">
       <div className="max-w-8xl mx-auto px-6 md:px-10 lg:px-16 xl:px-20">
-        <h2 className="font-display text-h2 text-navy">Čeho se držím</h2>
-        <p className="text-lead text-slate mt-4 max-w-2xl text-pretty">
-          Čtyři věci, na kterých mi u téhle práce záleží.
-        </p>
+        <h2 className="mx-auto max-w-3xl text-center font-display text-h2 md:text-display text-navy text-balance">
+          Čtyři věci, kterých se držím.
+        </h2>
 
-        <ul className="mt-10 md:mt-14 grid gap-5 md:grid-cols-2 lg:grid-cols-4">
+        <ul className="mx-auto mt-12 md:mt-16 grid max-w-6xl gap-x-12 md:grid-cols-2">
           {HODNOTY.map((h) => (
-            <li
-              key={h.titul}
-              className="rounded-card border border-line border-l-4 border-l-mint bg-cream p-7 md:p-8"
-            >
-              <h3 className="font-display text-h3 text-navy">{h.titul}</h3>
-              <p className="text-base text-slate mt-3 text-pretty">{h.popis}</p>
+            <li key={h.titul} className="border-t border-line py-8">
+              <h3 className="text-sm font-bold uppercase tracking-[0.2em] text-navy">{h.titul}</h3>
+              <p className="text-lead text-navy mt-3 text-pretty">{h.popis}</p>
             </li>
           ))}
         </ul>

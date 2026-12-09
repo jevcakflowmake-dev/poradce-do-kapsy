@@ -1,6 +1,6 @@
 /**
- * Tři věty, ve kterých se má člověk poznat. Bez ikon a bez ozdob —
- * hierarchii nese velikost písma a bílá plocha karty na krémovém pozadí.
+ * Tři věty, ve kterých se má člověk poznat. Bez karet a bez ikon — velká
+ * sazba na střed, oddělená vlasovou linkou.
  */
 const OTAZKY = [
   'Máte tři pojistky a nevíte, co která kryje.',
@@ -10,20 +10,18 @@ const OTAZKY = [
 
 export default function ProblemSection() {
   return (
-    <section data-mereni-videno="sekce_poznavate_se" className="bg-cream py-20 md:py-28">
+    <section data-mereni-videno="sekce_poznavate_se" className="bg-cream py-20 md:py-32">
       <div className="max-w-8xl mx-auto px-6 md:px-10 lg:px-16 xl:px-20">
-        <h2 className="font-display text-h2 text-navy">Poznáváte se?</h2>
-
-        <ul className="mt-10 md:mt-14 grid gap-5 md:grid-cols-3">
-          {OTAZKY.map((text) => (
-            <li
-              key={text}
-              className="rounded-card border border-line bg-surface shadow-card p-7 md:p-8"
-            >
-              <p className="text-lead text-navy text-pretty">{text}</p>
-            </li>
-          ))}
-        </ul>
+        <div className="mx-auto max-w-4xl text-center">
+          <h2 className="text-sm font-bold uppercase tracking-[0.2em] text-slate">Poznáváte se?</h2>
+          <ul className="mt-8 divide-y divide-line">
+            {OTAZKY.map((text) => (
+              <li key={text} className="py-6 md:py-8">
+                <p className="font-display text-h2 text-navy text-balance">{text}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
       </div>
     </section>
   )

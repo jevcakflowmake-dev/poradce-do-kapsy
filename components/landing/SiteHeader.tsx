@@ -20,6 +20,10 @@ import LogoOdkaz from '@/components/landing/LogoOdkaz'
  * Celá věta v CTA a popisek u přihlášení až od `xl`, protože na 1024 px
  * zbývá po kotvách jen kolem 80 px; níž je z přihlášení ikona.
  *
+ * `plovouci` je podoba pro úvodní stránku: bílá pilulka, která leží přes
+ * obsah a jede se stránkou. Obal má nulovou výšku, takže místo nezabírá –
+ * hero si na ni nechává horní odsazení samo.
+ *
  * `naUvod` je pro stránky oblastí (hypotéka, pojištění…): kotvy tam samy
  * o sobě nikam nevedou, takže míří na sekce úvodní stránky.
  */
@@ -29,13 +33,20 @@ const ODKAZY = [
   { href: '#caste-dotazy', label: 'Časté dotazy', udalost: 'klik_menu_caste_dotazy' },
 ]
 
-const TRIDA_KOTVY =
-  'text-base whitespace-nowrap text-cream/80 hover:text-cream transition-colors rounded-pill px-1 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-mint/40'
+const ZAKLAD_KOTVY =
+  'text-base whitespace-nowrap transition-colors rounded-pill px-1 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-mint/40'
 
-export default function SiteHeader({ naUvod = false }: { naUvod?: boolean }) {
+export default function SiteHeader({ naUvod = false, plovouci = false }: { naUvod?: boolean; plovouci?: boolean }) {
+  const TRIDA_KOTVY = `${ZAKLAD_KOTVY} ${plovouci ? 'text-slate hover:text-navy' : 'text-cream/80 hover:text-cream'}`
   return (
-    <header className="sticky top-0 z-50 bg-navy border-b border-cream/10">
-      <div className="max-w-8xl mx-auto px-6 md:px-10 lg:px-16 xl:px-20 h-20 flex items-center justify-between gap-4">
+    <header className={plovouci ? 'sticky top-0 z-50 h-0' : 'sticky top-0 z-50 bg-navy border-b border-cream/10'}>
+      <div
+        className={
+          plovouci
+            ? 'absolute inset-x-3 top-3 mx-auto max-w-6xl h-16 rounded-pill bg-surface border border-line shadow-card pl-4 pr-2.5 sm:pl-6 flex items-center justify-between gap-4'
+            : 'max-w-8xl mx-auto px-6 md:px-10 lg:px-16 xl:px-20 h-20 flex items-center justify-between gap-4'
+        }
+      >
         {/* Na úvodní stránce vyjede nahoru k hero, jinde na ni přejde (LogoOdkaz). */}
         <LogoOdkaz
           // Pod sm je vidět jen dlaždice, takže odkaz potřebuje vlastní název
@@ -45,7 +56,9 @@ export default function SiteHeader({ naUvod = false }: { naUvod?: boolean }) {
           <span aria-hidden className="w-9 h-9 rounded-input bg-mint flex items-end justify-end p-2">
             <span className="block w-1.5 h-1.5 rounded-pill bg-navy" />
           </span>
-          <span className="font-display text-cream text-lg whitespace-nowrap hidden sm:block">Poradce do kapsy</span>
+          <span className={`font-display text-lg whitespace-nowrap hidden sm:block ${plovouci ? 'text-navy' : 'text-cream'}`}>
+            Poradce do kapsy
+          </span>
         </LogoOdkaz>
 
         <nav aria-label="Sekce stránky" className="hidden lg:flex items-center gap-6">
@@ -71,7 +84,7 @@ export default function SiteHeader({ naUvod = false }: { naUvod?: boolean }) {
             // Velikost `icon` (h-11 w-11) schválně místo `sm` s přepsaným
             // odsazením: `buttonVariants()` nejde přes `cn`, takže se
             // konfliktní třídy nesloučí a v CSS vyhraje `px-5` nad `px-0`.
-            className={buttonVariants({ variant: 'onDark', size: 'icon', className: 'xl:w-auto xl:px-5' })}
+            className={buttonVariants({ variant: plovouci ? 'ghost' : 'onDark', size: 'icon', className: 'xl:w-auto xl:px-5' })}
           >
             <LogIn aria-hidden className="w-5 h-5 xl:hidden" />
             <span className="hidden xl:inline">Přihlásit se</span>

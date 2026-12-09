@@ -7,16 +7,14 @@
  */
 export default function PricingSection() {
   return (
-    <section id="kolik-to-stoji" data-mereni-videno="sekce_kolik_to_stoji" className="bg-navy text-cream py-20 md:py-28 scroll-mt-28 textura-navy">
+    <section id="kolik-to-stoji" data-mereni-videno="sekce_kolik_to_stoji" className="bg-navy text-cream py-20 md:py-32 scroll-mt-28 textura-navy">
       <div className="max-w-8xl mx-auto px-6 md:px-10 lg:px-16 xl:px-20">
-        <div className="grid gap-10 lg:grid-cols-2 lg:gap-16 items-start">
-          <div>
-            <h2 className="font-display text-h2 text-cream text-balance">Kolik to stojí? Nic.</h2>
-            <p className="font-display text-display text-amber mt-6 leading-none">0 Kč</p>
-            <p className="text-base text-cream/60 mt-3">za analýzu i za návrh</p>
-          </div>
+        <div className="mx-auto max-w-3xl text-center">
+          <h2 className="font-display text-h2 text-cream text-balance">Kolik to stojí? Nic.</h2>
+          <p className="font-display text-mega text-amber mt-8 leading-none">0&nbsp;Kč</p>
+          <p className="text-base text-cream/60 mt-4">za analýzu i za návrh</p>
 
-          <div className="space-y-5 text-lead text-cream/80 max-w-2xl text-pretty">
+          <div className="mt-12 space-y-5 text-left text-lead text-cream/80 text-pretty">
             <p>
               Za analýzu ani za návrh neplatíte nic. Nic nepředplácíte a nic nepodepisujete
               předem.

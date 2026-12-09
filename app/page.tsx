@@ -6,6 +6,7 @@ import SiteHeader from '@/components/landing/SiteHeader'
 import HeroSection from '@/components/landing/HeroSection'
 import ProblemSection from '@/components/landing/ProblemSection'
 import HowItWorksSection from '@/components/landing/HowItWorksSection'
+import SrovnaniSection from '@/components/landing/SrovnaniSection'
 import AboutSection from '@/components/landing/AboutSection'
 import PartnersSection from '@/components/landing/PartnersSection'
 import TopicsSection from '@/components/landing/TopicsSection'
@@ -33,10 +34,11 @@ export default async function HomePage() {
 
   return (
     <div className="min-h-screen bg-cream">
-      <SiteHeader />
+      <SiteHeader plovouci />
       <HeroSection />
       <ProblemSection />
       <HowItWorksSection />
+      <SrovnaniSection />
       <AboutSection />
       <PartnersSection />
       <TopicsSection />

@@ -23,7 +23,7 @@ export default function AboutSection() {
   const delkaPraxe = `${roky}\u00a0${plural(roky, 'rok', 'roky', 'let')}`
 
   return (
-    <section data-mereni-videno="sekce_kdo_jsem" className="bg-cream pb-20 md:pb-28">
+    <section data-mereni-videno="sekce_kdo_jsem" className="bg-cream py-20 md:py-28">
       <div className="max-w-8xl mx-auto px-6 md:px-10 lg:px-16 xl:px-20">
         <div className="grid gap-10 lg:grid-cols-[minmax(0,26rem)_1fr] lg:gap-16 items-start">
           <div className="relative aspect-4/5 w-full max-w-sm rounded-card overflow-hidden border border-line bg-navy">
