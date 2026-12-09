@@ -2,13 +2,7 @@ import Link from 'next/link'
 import { buttonVariants } from '@/components/ui/button'
 import PhoneMockup from '@/components/landing/PhoneMockup'
 import VizitkaPoradce from '@/components/landing/VizitkaPoradce'
-
-/** Tři záruky hned pod tlačítkem – odpovídají na první tři obavy. */
-const ZARUKY = [
-  { titul: 'Zdarma a nezávazně', popis: 'Nic neplatíte a nic nepodepisujete.' },
-  { titul: 'Bez schůzek', popis: 'Nikdo vám nezavolá, dokud si o to neřeknete.' },
-  { titul: 'Návrh do 48 hodin', popis: 'Písemně a s vysvětlením, proč zrovna takhle.' },
-]
+import Zaruky from '@/components/landing/Zaruky'
 
 /**
  * Hero má jediný úkol: dostat člověka do analýzy. Vše na střed: kdo za
@@ -45,14 +39,7 @@ export default function HeroSection() {
             </a>
           </div>
 
-          <ul className="mx-auto mt-14 grid max-w-4xl gap-8 text-center sm:grid-cols-3 sm:gap-6">
-            {ZARUKY.map((z) => (
-              <li key={z.titul}>
-                <p className="font-display text-lg text-cream">{z.titul}</p>
-                <p className="mt-1 text-base text-cream/60 text-pretty">{z.popis}</p>
-              </li>
-            ))}
-          </ul>
+          <Zaruky className="mt-14" />
         </div>
 
         <div className="mt-16 md:mt-20">

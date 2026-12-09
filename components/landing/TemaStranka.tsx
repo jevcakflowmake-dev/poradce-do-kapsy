@@ -1,5 +1,6 @@
 import { getImageProps } from 'next/image'
 import VizitkaPoradce from '@/components/landing/VizitkaPoradce'
+import Zaruky from '@/components/landing/Zaruky'
 import Link from 'next/link'
 import { ArrowRight } from 'lucide-react'
 import { buttonVariants } from '@/components/ui/button'
@@ -47,21 +48,21 @@ const OBAL = 'max-w-8xl mx-auto px-6 md:px-10 lg:px-16 xl:px-20'
 const PRAZDNY_OBRAZEK = 'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=='
 
 /**
- * Fotka v pravé části tmavého úvodu. Směrem k textu se ztrácí do navy
- * (třída `fotka-do-pozadi` v globals.css) a je ztlumená, takže působí jako
- * pozadí a nadpis zůstává čitelný.
+ * Fotka přes celý tmavý úvod, silně ztlumená (20 %), takže působí jako
+ * pozadí a text na středu zůstává čitelný. Dřív byla jen v pravé půlce
+ * s průhlednou maskou – to šlo, dokud byl text vlevo.
  *
- * Jen od `lg`: na mobilu by ležela pod textem. Proto <picture> s podmínkou
- * na šířku – menší obrazovka fotku vůbec nestáhne, což samotné skrytí přes
- * CSS nezaručí. Je to dekorace, proto prázdný alt.
+ * Jen od `lg`. Proto <picture> s podmínkou na šířku – menší obrazovka fotku
+ * vůbec nestáhne, což samotné skrytí přes CSS nezaručí. Je to dekorace,
+ * proto prázdný alt.
  */
 function FotkaVUvodu({ src, pozice = 'center' }: { src: string; pozice?: string }) {
-  const { props } = getImageProps({ src, alt: '', fill: true, sizes: '(min-width: 1280px) 56vw, 50vw' })
+  const { props } = getImageProps({ src, alt: '', fill: true, sizes: '100vw' })
 
   return (
     <div
       aria-hidden
-      className="fotka-do-pozadi pointer-events-none absolute inset-y-0 right-0 hidden w-1/2 lg:block xl:w-[56%]"
+      className="pointer-events-none absolute inset-0 hidden lg:block"
     >
       <picture>
         <source media="(min-width: 1024px)" srcSet={props.srcSet} sizes={props.sizes} />
@@ -69,7 +70,7 @@ function FotkaVUvodu({ src, pozice = 'center' }: { src: string; pozice?: string 
           alt=""
           src={PRAZDNY_OBRAZEK}
           decoding="async"
-          className="absolute inset-0 h-full w-full object-cover opacity-50"
+          className="absolute inset-0 h-full w-full object-cover opacity-20"
           style={{ objectPosition: pozice }}
         />
       </picture>
@@ -90,17 +91,18 @@ export default function TemaStranka({ obsah }: { obsah: ObsahTematu }) {
 
   return (
     <div className="min-h-screen bg-cream">
-      <SiteHeader naUvod />
+      <SiteHeader naUvod plovouci />
 
       <main>
         <section className="relative overflow-hidden bg-navy text-cream textura-navy">
           {obsah.fotka && <FotkaVUvodu src={obsah.fotka.src} pozice={obsah.fotka.pozice} />}
-          <div className={`relative ${OBAL} pt-14 pb-16 md:pt-20 md:pb-24`}>
-            <div className="max-w-4xl">
-              <h1 className="font-display text-h2 md:text-display text-cream text-balance">{obsah.h1}</h1>
-              {/* Od `lg` užší: delší řádek by zabíhal do světlé části fotky. */}
-              <p className="mt-6 text-lead text-cream/80 max-w-2xl lg:max-w-xl text-pretty">{obsah.perex}</p>
-              <div className="mt-8 flex flex-col sm:flex-row gap-3">
+          {/* Horní odsazení počítá s plovoucí hlavičkou, která leží přes začátek sekce. */}
+          <div className={`relative ${OBAL} pt-32 pb-16 md:pt-40 md:pb-24`}>
+            <div className="mx-auto max-w-5xl text-center">
+              <VizitkaPoradce naTmavem popis="Analýzu čtu a návrh připravuji osobně." className="justify-center text-left" />
+              <h1 className="mt-10 font-display text-h2 md:text-display text-cream text-balance">{obsah.h1}</h1>
+              <p className="mx-auto mt-6 max-w-2xl text-lead text-cream/80 text-pretty">{obsah.perex}</p>
+              <div className="mt-10 flex flex-col items-center gap-3 sm:flex-row sm:justify-center">
                 <Link href={`/analyza?oblast=${obsah.cesta.slice(1)}`} data-mereni-klik={obsah.udalostCta} className={buttonVariants({ size: 'lg' })}>
                   Vyplnit analýzu zdarma
                 </Link>
@@ -108,28 +110,21 @@ export default function TemaStranka({ obsah }: { obsah: ObsahTematu }) {
                   Jak to probíhá
                 </a>
               </div>
-              <p className="mt-6 text-base text-cream/60">
-                Zdarma a nezávazně · Nic nepodepisujete · Data v EU
-              </p>
-              <VizitkaPoradce
-                naTmavem
-                popis="Analýzu čtu a návrh připravuji osobně."
-                className="mt-8 pt-8 border-t border-cream/10 max-w-xl"
-              />
+              <Zaruky className="mt-14" />
             </div>
           </div>
         </section>
 
         <section className="bg-cream py-20 md:py-28">
           <div className={OBAL}>
-            <h2 className="font-display text-h2 text-navy">{obsah.uvod.nadpis}</h2>
-            <div className="mt-6 space-y-5 text-lead text-navy max-w-3xl text-pretty">
+            <h2 className="mx-auto max-w-3xl text-center font-display text-h2 md:text-display text-navy text-balance">{obsah.uvod.nadpis}</h2>
+            <div className="mx-auto mt-10 space-y-5 text-lead text-navy max-w-3xl text-pretty">
               {obsah.uvod.odstavce.map((odstavec) => (
                 <p key={odstavec}>{odstavec}</p>
               ))}
             </div>
             {souvisi && (
-              <p className="mt-5 text-lead text-navy max-w-3xl text-pretty">
+              <p className="mx-auto mt-5 text-lead text-navy max-w-3xl text-pretty">
                 {souvisi.veta}{' '}
                 <Link
                   href={souvisi.cesta}
@@ -142,14 +137,14 @@ export default function TemaStranka({ obsah }: { obsah: ObsahTematu }) {
               </p>
             )}
             {obsah.uvod.poznamka && (
-              <p className="mt-6 text-base text-slate max-w-3xl text-pretty">{obsah.uvod.poznamka}</p>
+              <p className="mx-auto mt-6 text-base text-slate max-w-3xl text-pretty">{obsah.uvod.poznamka}</p>
             )}
           </div>
         </section>
 
         <section className="bg-cream pb-20 md:pb-28">
           <div className={OBAL}>
-            <h2 className="font-display text-h2 text-navy">{obsah.situace.nadpis}</h2>
+            <h2 className="mx-auto max-w-3xl text-center font-display text-h2 md:text-display text-navy text-balance">{obsah.situace.nadpis}</h2>
             <ul className="mt-10 md:mt-14 grid gap-5 md:grid-cols-3">
               {obsah.situace.karty.map((k) => (
                 <li key={k.titul} className="rounded-card border border-line bg-surface shadow-card p-7 md:p-8">
@@ -163,35 +158,31 @@ export default function TemaStranka({ obsah }: { obsah: ObsahTematu }) {
 
         <section id="jak-to-probiha" className="bg-cream pb-20 md:pb-28 scroll-mt-28">
           <div className={OBAL}>
-            <h2 className="font-display text-h2 text-navy">Jak to probíhá</h2>
-            <ol className="mt-10 md:mt-14 grid gap-5 md:grid-cols-3">
+            <h2 className="mx-auto max-w-3xl text-center font-display text-h2 md:text-display text-navy text-balance">Jak to probíhá</h2>
+            <ol className="mt-12 md:mt-16 grid gap-5 md:grid-cols-3">
               {obsah.postup.map((krok, i) => (
-                <li key={krok.titul} className="rounded-card border border-line bg-surface shadow-card p-7 md:p-8">
-                  <span
-                    aria-hidden
-                    className="inline-flex items-center justify-center w-11 h-11 rounded-pill bg-navy text-cream font-display text-lg"
-                  >
+                <li key={krok.titul} className="rounded-card bg-navy textura-navy p-8 md:p-10">
+                  <span aria-hidden className="block font-display text-display text-mint leading-none">
                     {i + 1}
                   </span>
-                  <h3 className="font-display text-h3 text-navy mt-5">{krok.titul}</h3>
-                  <p className="text-base text-slate mt-2 text-pretty">{krok.popis}</p>
+                  <h3 className="font-display text-h3 text-cream mt-8">{krok.titul}</h3>
+                  <p className="text-base text-cream/70 mt-2 text-pretty">{krok.popis}</p>
                 </li>
               ))}
             </ol>
           </div>
         </section>
 
-        {/* Bílý podklad a krémové karty s mátovou hranou jako u „Čeho se držím“.
-            Máta je tu jen dekorace – na světlém podkladu by jako text neprošla. */}
-        <section className="bg-surface py-20 md:py-28">
+        {/* Bílý podklad a verzálkové titulky jako u „Čtyři věci, kterých se držím“. */}
+        <section className="bg-surface py-20 md:py-32">
           <div className={OBAL}>
-            <h2 className="font-display text-h2 text-navy">{obsah.proc.nadpis}</h2>
-            <p className="text-lead text-slate mt-4 max-w-2xl text-pretty">{obsah.proc.perex}</p>
-            <ul className="mt-10 md:mt-14 grid gap-5 md:grid-cols-2 lg:grid-cols-4">
+            <h2 className="mx-auto max-w-3xl text-center font-display text-h2 md:text-display text-navy text-balance">{obsah.proc.nadpis}</h2>
+            <p className="mx-auto text-center text-lead text-slate mt-4 max-w-2xl text-pretty">{obsah.proc.perex}</p>
+            <ul className="mx-auto mt-12 md:mt-16 grid max-w-6xl gap-x-12 md:grid-cols-2">
               {obsah.proc.karty.map((k) => (
-                <li key={k.titul} className="rounded-card border border-line border-l-4 border-l-mint bg-cream p-7 md:p-8">
-                  <h3 className="font-display text-h3 text-navy">{k.titul}</h3>
-                  <p className="text-base text-slate mt-3 text-pretty">{k.popis}</p>
+                <li key={k.titul} className="border-t border-line py-8">
+                  <h3 className="text-sm font-bold uppercase tracking-[0.2em] text-navy">{k.titul}</h3>
+                  <p className="text-lead text-navy mt-3 text-pretty">{k.popis}</p>
                 </li>
               ))}
             </ul>
@@ -200,14 +191,14 @@ export default function TemaStranka({ obsah }: { obsah: ObsahTematu }) {
 
         <section className="bg-cream py-20 md:py-28">
           <div className={OBAL}>
-            <h2 className="font-display text-h2 text-navy">Časté dotazy</h2>
+            <h2 className="mx-auto max-w-3xl text-center font-display text-h2 md:text-display text-navy text-balance">Časté dotazy</h2>
             <FaqSeznam dotazy={obsah.dotazy} />
           </div>
         </section>
 
         <section className="bg-cream pb-20 md:pb-28">
           <div className={OBAL}>
-            <h2 className="font-display text-h2 text-navy">S čím dalším pomůžu</h2>
+            <h2 className="mx-auto max-w-3xl text-center font-display text-h2 md:text-display text-navy text-balance">S čím dalším pomůžu</h2>
             <ul className="mt-10 md:mt-14 grid gap-5 md:grid-cols-2">
               {dalsi.map((t) => (
                 <li key={t.cesta}>
