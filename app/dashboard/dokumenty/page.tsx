@@ -35,7 +35,7 @@ export default async function DokumentyPage() {
 
   return (
     <div>
-      <h1 className="font-display text-h2 text-navy">Dokumenty</h1>
+      <h1 className="font-display text-h2 md:text-display text-navy text-balance">Dokumenty</h1>
       <p className="mt-3 text-lead text-slate max-w-2xl text-pretty">
         Smlouvy, které jste mi poslali, i návrhy, které jsem připravil. Odkazy platí hodinu,
         pak se vygenerují znovu.

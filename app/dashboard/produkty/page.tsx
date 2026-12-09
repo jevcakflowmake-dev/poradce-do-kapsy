@@ -63,7 +63,7 @@ export default function ProduktyPage() {
       <div
         className="mb-10"
       >
-        <h1 className="font-display text-h2 text-navy">
+        <h1 className="font-display text-h2 md:text-display text-navy text-balance">
           Moje smlouvy
         </h1>
         <p className="text-slate mt-3 max-w-xl leading-relaxed">

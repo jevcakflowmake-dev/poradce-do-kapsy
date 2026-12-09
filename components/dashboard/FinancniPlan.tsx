@@ -358,7 +358,7 @@ export default function FinancniPlan({ klientId, nahled = false }: { klientId?: 
       <TiskovaTitulka jmenoKlienta={jmenoKlienta} datum={planDatum} />
 
       <header className="bez-tisku mb-10">
-        <h1 className="font-display text-h2 text-navy">Váš finanční plán</h1>
+        <h1 className="font-display text-h2 md:text-display text-navy text-balance">Váš finanční plán</h1>
         <p className="mt-3 text-base text-slate">
           Připravil {PORADCE.jmeno}
           {/* Datum jen u plánu, který klient vidí – u rozdělaného by prozradilo, že se na něm pracuje od kdy. */}

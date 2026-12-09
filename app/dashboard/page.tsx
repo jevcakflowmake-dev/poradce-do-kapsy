@@ -92,7 +92,9 @@ export default async function DashboardPage() {
 
   return (
     <div>
-      <h1 className="font-display text-h2 text-navy">Dobrý den{osloveniKlienta ? `, ${osloveniKlienta}` : ''}.</h1>
+      <h1 className="font-display text-h2 md:text-display text-navy text-balance">
+        Dobrý den{osloveniKlienta && <>, <span className="zvyrazneni">{osloveniKlienta}</span></>}.
+      </h1>
       <p className="mt-3 text-lead text-slate max-w-2xl text-pretty">{stav}</p>
 
       {bezAnalyzy && !maPlan && (

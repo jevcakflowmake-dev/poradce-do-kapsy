@@ -361,44 +361,46 @@ export default function AnalysisWizard() {
 
   return (
     <div className="min-h-screen bg-cream flex flex-col">
-      <header className="sticky top-0 z-20 bg-cream border-b border-line">
-        <div className="mx-auto w-full max-w-4xl px-6 h-16 flex items-center justify-between gap-4">
+      {/* Plovoucí hlavička jako na zbytku webu: obal má nulovou výšku,
+          místo pro ni drží horní odsazení obsahu. Postup je přímo v ní. */}
+      <header className="sticky top-0 z-20 h-0">
+        <div className="absolute inset-x-3 top-3 mx-auto max-w-4xl h-16 rounded-pill bg-surface border border-line shadow-card pl-4 pr-5 sm:pl-6 sm:pr-7 flex items-center gap-4">
           <Link
             href="/"
             aria-label="Poradce do kapsy – úvodní stránka"
-            className="flex items-center gap-2.5 rounded-pill focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-mint/40"
+            className="shrink-0 flex items-center gap-2.5 min-h-11 rounded-pill focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-mint/40"
           >
-            <span aria-hidden className="w-8 h-8 rounded-input bg-navy flex items-end justify-end p-1.5">
-              <span className="block w-1.5 h-1.5 rounded-pill bg-mint" />
+            <span aria-hidden className="w-9 h-9 rounded-input bg-mint flex items-end justify-end p-2">
+              <span className="block w-1.5 h-1.5 rounded-pill bg-navy" />
             </span>
-            <span className="font-display text-navy hidden sm:block">Poradce do kapsy</span>
+            <span className="font-display text-navy text-lg whitespace-nowrap hidden sm:block">Poradce do kapsy</span>
           </Link>
-          <p className="text-base text-slate tabular-nums" aria-live="polite">
+          <div className="flex-1 h-1.5 rounded-pill bg-line overflow-hidden" role="presentation">
+            <div className="h-full rounded-pill bg-mint transition-[width] duration-300" style={{ width: `${postup}%` }} />
+          </div>
+          <p className="shrink-0 text-base text-slate tabular-nums whitespace-nowrap" aria-live="polite">
             Krok {krok + 1} z {kroky.length}
           </p>
         </div>
-        <div className="h-1 bg-line" role="presentation">
-          <div className="h-full bg-mint transition-[width] duration-300" style={{ width: `${postup}%` }} />
-        </div>
       </header>
 
-      <main className="flex-1 mx-auto w-full max-w-4xl px-6 py-10 md:py-14">
+      <main className="flex-1 mx-auto w-full max-w-3xl px-6 pt-32 pb-10 md:pt-40 md:pb-14">
         <h1
           ref={nadpisRef}
           tabIndex={-1}
-          className="font-display text-h2 text-navy focus-visible:outline-none"
+          className="font-display text-h2 md:text-display text-navy text-center text-balance focus-visible:outline-none"
         >
           {sekce.title}
         </h1>
 
         {posledni && (
-          <p className="mt-3 text-base text-slate max-w-2xl">
+          <p className="mx-auto mt-4 text-base text-slate max-w-2xl text-center text-pretty">
             Od téhle chvíle si rozepsané odpovědi ukládám i u sebe, abyste o ně nepřišli.
             Po odeslání analýzy je smažu.
           </p>
         )}
 
-        <div className="mt-8 md:mt-10 space-y-8">
+        <div className="mt-10 md:mt-14 space-y-8">
           {viditelneOtazky(sekce, data[sekce.id], data)
             .filter((q) => vRozsahu(q, zvolene))
             .map((q) => (
