@@ -152,7 +152,7 @@ export default function AccessLinkButton({ clientId, situace }: Props) {
           type="button"
           onClick={() => vyzadat(true)}
           disabled={nacita !== null}
-          className="inline-flex items-center gap-2 px-5 py-2.5 rounded-card font-semibold text-white text-sm transition-all disabled:opacity-50 hover:shadow-lg hover:shadow-mint/25"
+          className="inline-flex items-center gap-2 px-5 py-2.5 rounded-pill font-semibold text-white text-sm transition-opacity disabled:opacity-50 hover:opacity-90"
           style={{ background: BARVY.navy }}
         >
           {nacita === 'email' ? <Loader2 className="w-4 h-4 animate-spin" /> : <Mail className="w-4 h-4" />}
@@ -162,7 +162,7 @@ export default function AccessLinkButton({ clientId, situace }: Props) {
           type="button"
           onClick={() => vyzadat(false)}
           disabled={nacita !== null}
-          className="inline-flex items-center gap-2 px-5 py-2.5 rounded-card font-semibold text-navy text-sm border border-line bg-surface transition-colors disabled:opacity-50 hover:border-navy/40"
+          className="inline-flex items-center gap-2 px-5 py-2.5 rounded-pill font-semibold text-navy text-sm border border-line bg-surface transition-colors disabled:opacity-50 hover:border-navy/40"
         >
           {nacita === 'odkaz' ? <Loader2 className="w-4 h-4 animate-spin" /> : <Link2 className="w-4 h-4" />}
           Vygenerovat odkaz ke zkopírování

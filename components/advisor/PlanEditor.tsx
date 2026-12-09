@@ -426,7 +426,7 @@ export default function PlanEditor({
             <button
               key={section.id}
               onClick={() => handleSectionChange(section.id)}
-              className={`flex items-center gap-2 px-4 py-2.5 rounded-card text-sm font-medium whitespace-nowrap transition-all ${
+              className={`flex items-center gap-2 px-4 py-2.5 rounded-pill text-sm font-medium whitespace-nowrap transition-all ${
                 isActive
                   ? 'text-white shadow-md'
                   : 'bg-surface text-slate border border-surface hover:border-mint/40 hover:text-navy'
@@ -536,7 +536,7 @@ export default function PlanEditor({
                           <button
                             type="button"
                             onClick={() => setMazaniSablony(mazaniSablony === sablona.id ? null : sablona.id)}
-                            className="shrink-0 inline-flex items-center justify-center w-11 h-11 -mr-2 rounded-card text-slate hover:text-danger hover:bg-danger/10 transition-colors"
+                            className="shrink-0 inline-flex items-center justify-center w-11 h-11 -mr-2 rounded-pill text-slate hover:text-danger hover:bg-danger/10 transition-colors"
                           >
                             <Trash2 className="w-4 h-4" aria-hidden />
                             <span className="sr-only">Smazat šablonu {sablona.nazev} z katalogu</span>
@@ -663,7 +663,7 @@ export default function PlanEditor({
                         setProduktProVariantu(otevrit)
                         if (otevrit) setProduktForm(ctiProdukt(variant.details) ?? {})
                       }}
-                      className="px-3 py-2 text-sm text-slate hover:text-navy transition-colors rounded-card hover:bg-cream"
+                      className="px-3 py-2 text-sm text-slate hover:text-navy transition-colors rounded-pill hover:bg-cream"
                       title="Co to je za produkt a kam volat při pojistné události"
                     >
                       {ctiProdukt(variant.details) ? 'Detail produktu ✓' : 'Detail produktu'}
@@ -671,7 +671,7 @@ export default function PlanEditor({
                     {SEKCE_S_PROJEKCI.includes(variant.section) && (
                       <button
                         onClick={() => otevriProjekci(variant)}
-                        className="px-3 py-2 text-sm text-slate hover:text-navy transition-colors rounded-card hover:bg-cream"
+                        className="px-3 py-2 text-sm text-slate hover:text-navy transition-colors rounded-pill hover:bg-cream"
                         title="Výnos, doba a vklady – klient uvidí graf, jak by peníze mohly růst"
                       >
                         {ctiProjekci(variant.details) ? 'Graf výnosu ✓' : 'Graf výnosu'}
@@ -680,7 +680,7 @@ export default function PlanEditor({
                     <button
                       onClick={() => ulozDoKatalogu(variant.id)}
                       disabled={saving}
-                      className="inline-flex items-center gap-1.5 px-3 py-2 text-sm text-slate hover:text-navy transition-colors rounded-card hover:bg-cream disabled:opacity-50"
+                      className="inline-flex items-center gap-1.5 px-3 py-2 text-sm text-slate hover:text-navy transition-colors rounded-pill hover:bg-cream disabled:opacity-50"
                       title="Uložit jako šablonu – u dalšího klienta ji vyberete při přidání varianty"
                     >
                       <BookmarkPlus className="w-4 h-4" aria-hidden />
@@ -689,7 +689,7 @@ export default function PlanEditor({
                     </div>
                     <button
                       onClick={() => setMazaniVarianty(mazaniVarianty === variant.id ? null : variant.id)}
-                      className="order-1 sm:order-2 p-2 text-slate hover:text-danger transition-colors rounded-card hover:bg-danger/10"
+                      className="order-1 sm:order-2 p-2 text-slate hover:text-danger transition-colors rounded-pill hover:bg-danger/10"
                       title="Smazat variantu"
                       aria-label={`Smazat variantu ${variant.company}`}
                     >
@@ -833,7 +833,7 @@ export default function PlanEditor({
                             {/* Vidět pořád – na dotykové obrazovce se na něj myší nenajede. */}
                             <button
                               onClick={() => handleDeleteParam(variant.id, param.id)}
-                              className="p-2 -m-1 text-slate hover:text-danger rounded-card transition-colors"
+                              className="p-2 -m-1 text-slate hover:text-danger rounded-pill transition-colors"
                               title="Smazat parametr"
                               aria-label={`Smazat parametr ${param.param_label}`}
                             >

@@ -106,7 +106,7 @@ export default async function AdvisorPlanPage({ params }: { params: Promise<{ cl
         <header className="mb-10">
           <p className="text-xs tracking-[0.3em] uppercase text-slate mb-2">Editor · plán na míru</p>
           <h1
-            className="font-display text-navy text-h2"
+            className="font-display text-navy text-h2 md:text-display"
           >
             Finanční plán
           </h1>

@@ -354,7 +354,7 @@ export default async function ClientDetailPage({
           <p className="text-xs tracking-[0.3em] uppercase text-slate mb-2">Klient · profil a aktivita</p>
           <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-4">
             <h1
-              className="font-display text-navy text-h2"
+              className="font-display text-navy text-h2 md:text-display"
             >
               {profile.full_name || 'Bez jména'}
             </h1>
@@ -368,18 +368,17 @@ export default async function ClientDetailPage({
         {hasAnalysis && (
           <Link
             href={`/advisor/${clientId}/plan`}
-            className="group block rounded-card p-5 md:p-6 text-white transition-all hover:shadow-[0_20px_50px_-15px_rgba(31,181,143,0.45)] hover:-translate-y-0.5"
-            style={{ background: BARVY.navy }}
+            className="group block rounded-card bg-navy textura-navy p-6 md:p-8 text-cream transition-colors hover:bg-navy-deep focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-mint/40"
           >
             <div className="flex items-center gap-4">
-              <div className="w-12 h-12 md:w-14 md:h-14 rounded-card bg-white/15 backdrop-blur-sm flex items-center justify-center shrink-0">
+              <div className="w-12 h-12 md:w-14 md:h-14 rounded-pill bg-mint text-navy flex items-center justify-center shrink-0">
                 <Sparkles className="w-6 h-6 md:w-7 md:h-7" strokeWidth={1.8} />
               </div>
               <div className="flex-1 min-w-0">
                 <p className="text-xs uppercase tracking-[0.18em] opacity-80">
                   {hasPlan ? 'Plán existuje' : 'Klient čeká na váš návrh'}
                 </p>
-                <h2 className="font-display text-xl md:text-2xl mt-0.5" style={{ letterSpacing: '-0.01em' }}>
+                <h2 className="font-display text-h3 md:text-h2 mt-1">
                   {hasPlan
                     ? <>Upravit finanční plán</>
                     : <>Vytvořit finanční plán na míru</>}

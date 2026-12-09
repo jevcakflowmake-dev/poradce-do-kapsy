@@ -242,7 +242,7 @@ export default function IncomeProtectionEditor({ clientId, initial, monthlyIncom
               type="button"
               onClick={onSave}
               disabled={saving}
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-card font-semibold text-white text-sm transition-all disabled:opacity-50 hover:shadow-lg hover:shadow-mint/25 hover:-translate-y-0.5"
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-pill font-semibold text-white text-sm transition-opacity disabled:opacity-50 hover:opacity-90 hover:-translate-y-0.5"
               style={{ background: BARVY.navy }}
             >
               {saving ? <Loader2 className="w-4 h-4 animate-spin" /> : <Save className="w-4 h-4" />}

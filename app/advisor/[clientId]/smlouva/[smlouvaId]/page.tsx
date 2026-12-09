@@ -41,7 +41,7 @@ export default async function UpravaSmlouvyPage({
           <p className="text-xs tracking-[0.3em] uppercase text-slate mb-2">
             Smlouvy · {obsah?.zVarianty ? 'převedená z plánu' : 'úprava'}
           </p>
-          <h1 className="font-display text-navy text-h2 text-balance">{radek.title}</h1>
+          <h1 className="font-display text-navy text-h2 md:text-display text-balance">{radek.title}</h1>
           {obsah?.zVarianty && (
             <p className="text-slate mt-3 max-w-2xl leading-relaxed text-pretty">
               Produkt a krytí jsou převzaté z varianty {obsah.spolecnost ? `${obsah.spolecnost} ` : ''}v plánu. Tady

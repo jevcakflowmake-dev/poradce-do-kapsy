@@ -128,7 +128,7 @@ export default function PendingSubmission({
             type="button"
             onClick={() => decide('apply')}
             disabled={busy !== null}
-            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-card font-semibold text-white text-sm transition-all disabled:opacity-50 hover:shadow-lg hover:shadow-mint/25"
+            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-pill font-semibold text-white text-sm transition-opacity disabled:opacity-50 hover:opacity-90"
             style={{ background: BARVY.navy }}
           >
             {busy === 'apply' ? <Loader2 className="w-4 h-4 animate-spin" /> : <Check className="w-4 h-4" />}
@@ -138,7 +138,7 @@ export default function PendingSubmission({
             type="button"
             onClick={() => decide('discard')}
             disabled={busy !== null}
-            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-card border border-line text-navy text-sm hover:border-danger hover:text-danger transition-colors disabled:opacity-50"
+            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-pill border border-line text-navy text-sm hover:border-danger hover:text-danger transition-colors disabled:opacity-50"
           >
             {busy === 'discard' ? <Loader2 className="w-4 h-4 animate-spin" /> : <X className="w-4 h-4" />}
             Zahodit

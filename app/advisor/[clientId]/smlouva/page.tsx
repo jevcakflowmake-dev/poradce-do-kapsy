@@ -79,7 +79,7 @@ export default async function SmlouvaZVariantyPage({
       <div className="max-w-shell mx-auto px-6 md:px-10 lg:px-16 xl:px-20 py-10 md:py-14">
         <header className="mb-8">
           <p className="text-xs tracking-[0.3em] uppercase text-slate mb-2">Klient vybral · {varianta.company}</p>
-          <h1 className="font-display text-navy text-h2">Převést na smlouvu</h1>
+          <h1 className="font-display text-navy text-h2 md:text-display">Převést na smlouvu</h1>
           <p className="text-slate mt-3 max-w-2xl leading-relaxed text-pretty">
             Doplňte, co vzniklo podpisem – číslo smlouvy a platbu. Zbytek se vezme z varianty a klient
             smlouvu uvidí v sekci Moje smlouvy popsanou stejně, jako ji znal z plánu.
