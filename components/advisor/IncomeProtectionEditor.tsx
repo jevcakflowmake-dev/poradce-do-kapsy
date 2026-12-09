@@ -171,13 +171,12 @@ export default function IncomeProtectionEditor({ clientId, initial, monthlyIncom
         className="w-full flex items-center gap-4 p-5 md:p-6 text-left hover:bg-cream transition-colors"
       >
         <div
-          className="w-10 h-10 rounded-card flex items-center justify-center text-white shrink-0"
-          style={{ background: BARVY.navy }}
+          className="w-10 h-10 rounded-pill bg-mint flex items-center justify-center text-navy shrink-0"
         >
           <Shield className="w-5 h-5" />
         </div>
         <div className="flex-1 min-w-0">
-          <h2 className="text-navy font-display text-lg">Zajištění příjmu – graf života</h2>
+          <h2 className="text-navy font-display text-h3">Zajištění příjmu – graf života</h2>
           <p className="text-xs text-slate mt-0.5">
             {variants.filter((v) => v.company.trim()).length === 0
               ? 'Přidejte až 3 varianty pojistky – klient uvidí graf „kolik mu zůstane při poklesu na 60 % a 50 %“.'
@@ -273,7 +272,7 @@ function VariantCard({
   return (
     <div className="rounded-card shadow-card border border-line p-4 md:p-5 bg-surface">
       <div className="flex items-center justify-between mb-4">
-        <h3 className="text-sm font-semibold text-navy">Varianta {index + 1}</h3>
+        <h3 className="font-display text-lead text-navy">Varianta {index + 1}</h3>
         {canRemove && (
           <button
             type="button"
@@ -298,7 +297,7 @@ function VariantCard({
         {/* Partnera klient uvidí s logem; zkratka jen u ostatních. */}
         {partner ? (
           <div>
-            <span className="block text-xs text-navy/70 mb-1">Logo</span>
+            <span className="block text-sm font-medium text-navy mb-1.5">Logo</span>
             <div className="flex items-center gap-3">
               <LogoFirmy firma={variant.company} />
               <span className="text-xs text-slate text-pretty">Klient uvidí logo společnosti {partner.nazev}.</span>
@@ -328,7 +327,7 @@ function VariantCard({
                 onChange={(e) => onChange('accident_pn_combine', e.target.checked)}
                 className="mt-0.5 w-4 h-4 rounded border-line text-navy focus:ring-2 focus:ring-mint/30"
               />
-              <span className="text-[12px] text-navy/90 leading-snug">
+              <span className="text-sm text-navy/90 leading-snug">
                 Při úrazu se sčítá <strong>úrazové denní odškodné + pracovní neschopenka</strong>
                 <span className="text-slate">{' '}(klient dostává obojí naráz)</span>
               </span>
@@ -337,7 +336,7 @@ function VariantCard({
               <div>
                 <span className="text-slate">Pokles 60 % (úraz):</span>{' '}
                 <strong className="text-navy">{payout60.toLocaleString('cs-CZ')} Kč/měs.</strong>
-                <div className="text-[10px] text-slate/80 mt-0.5">
+                <div className="text-xs text-slate/80 mt-0.5">
                   úrazové × {DAYS_IN_MONTH}
                   {variant.accident_pn_combine && (
                     <> + PN × ({DAYS_IN_MONTH} − {karence})</>
@@ -347,7 +346,7 @@ function VariantCard({
               <div>
                 <span className="text-slate">Pokles 50 % (nemoc):</span>{' '}
                 <strong className="text-navy">{payout50.toLocaleString('cs-CZ')} Kč/měs.</strong>
-                <div className="text-[10px] text-slate/80 mt-0.5">PN × ({DAYS_IN_MONTH} − {karence}) dnů</div>
+                <div className="text-xs text-slate/80 mt-0.5">PN × ({DAYS_IN_MONTH} − {karence}) dnů</div>
               </div>
             </div>
           </div>
@@ -399,7 +398,7 @@ function VariantCard({
       </div>
 
       <details className="text-sm mt-3">
-        <summary className="cursor-pointer text-xs text-navy hover:text-navy">Pokročilé parametry</summary>
+        <summary className="cursor-pointer text-sm font-medium text-navy">Pokročilé parametry</summary>
         <div className="grid grid-cols-2 gap-3 mt-3">
           <NumField label="Karenční doba" value={variant.waiting_period_days} onChange={(v) => onChange('waiting_period_days', v)} suffix="dní" />
           <NumField label="Max. délka výplaty" value={variant.max_payout_years} onChange={(v) => onChange('max_payout_years', v)} suffix="let" />
@@ -424,7 +423,7 @@ function VolbaRizika({
       aria-label={`${def.label} – volba`}
       value={value}
       onChange={(e) => onChange(e.target.value)}
-      className="w-full h-10 px-2.5 rounded-input border border-line bg-surface text-navy text-base focus:outline-none focus:border-mint focus:ring-4 focus:ring-mint/20 transition-colors"
+      className="w-full h-11 px-3 rounded-input border border-line bg-surface text-navy text-base focus:outline-none focus:border-mint focus:ring-4 focus:ring-mint/20 transition-colors"
     >
       <option value="">Volba plnění…</option>
       {def.moznosti?.map((m) => (
@@ -448,7 +447,7 @@ function TextField({
 }) {
   return (
     <label className="block">
-      <span className="block text-xs text-navy/70 mb-1">{label}</span>
+      <span className="block text-sm font-medium text-navy mb-1.5">{label}</span>
       <input
         type="text"
         value={value}
@@ -471,7 +470,7 @@ function NumField({
 }) {
   return (
     <div>
-      <label className="block text-xs text-navy/70 mb-1">{label}</label>
+      <label className="block text-sm font-medium text-navy mb-1.5">{label}</label>
       <div className="relative">
         <input
           type="number"

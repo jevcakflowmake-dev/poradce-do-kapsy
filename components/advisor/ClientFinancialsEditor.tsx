@@ -94,8 +94,7 @@ export default function ClientFinancialsEditor({ clientId, initial }: Props) {
         onClick={() => setOpen((v) => !v)}
         className="w-full flex items-center gap-4 p-5 md:p-6 text-left hover:bg-cream transition-colors"
       >
-        <div className="w-10 h-10 rounded-card flex items-center justify-center text-white shrink-0"
-          style={{ background: BARVY.navy }}>
+        <div className="w-10 h-10 rounded-pill bg-mint flex items-center justify-center text-navy shrink-0">
           <UserCog className="w-5 h-5" />
         </div>
         <div className="flex-1 min-w-0">

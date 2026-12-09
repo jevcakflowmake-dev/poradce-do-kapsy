@@ -2,7 +2,6 @@
 
 import { useRef, useState } from 'react'
 import { Check, Copy, KeyRound, Link2, Loader2, Mail } from 'lucide-react'
-import { BARVY } from '@/lib/barvy'
 
 /** Proč poradce přístup řeší – podle toho se vysvětluje, co odkaz udělá. */
 export type SituacePristupu = 'prihlasen' | 'heslo_z_analyzy' | 'analyza_bez_hesla' | 'zalozil_poradce' | 'pozvan' | 'neprihlasen'
@@ -152,8 +151,7 @@ export default function AccessLinkButton({ clientId, situace }: Props) {
           type="button"
           onClick={() => vyzadat(true)}
           disabled={nacita !== null}
-          className="inline-flex items-center gap-2 px-5 py-2.5 rounded-pill font-semibold text-white text-sm transition-opacity disabled:opacity-50 hover:opacity-90"
-          style={{ background: BARVY.navy }}
+          className="inline-flex items-center gap-2 h-11 px-5 rounded-pill font-semibold bg-mint text-navy text-base transition-colors disabled:opacity-50 hover:bg-mint-dark"
         >
           {nacita === 'email' ? <Loader2 className="w-4 h-4 animate-spin" /> : <Mail className="w-4 h-4" />}
           Poslat klientovi e-mailem

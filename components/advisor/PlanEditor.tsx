@@ -429,7 +429,7 @@ export default function PlanEditor({
               className={`flex items-center gap-2 px-4 py-2.5 rounded-pill text-sm font-medium whitespace-nowrap transition-all ${
                 isActive
                   ? 'text-white shadow-md'
-                  : 'bg-surface text-slate border border-surface hover:border-mint/40 hover:text-navy'
+                  : 'bg-surface text-slate border border-line hover:border-mint/40 hover:text-navy'
               }`}
               style={isActive ? { backgroundColor: BARVY.navy } : undefined}
             >
@@ -851,7 +851,7 @@ export default function PlanEditor({
                       <div className="border border-mint/30 rounded-card p-4 mt-2 space-y-3 bg-mint/8">
                         <div className="grid sm:grid-cols-2 gap-3">
                           <div>
-                            <label className="block text-xs font-medium text-slate mb-1">Název parametru</label>
+                            <label className="block text-sm font-medium text-navy mb-1.5">Název parametru</label>
                             <Input
                               value={paramForm.param_label}
                               onChange={e => setParamForm(prev => ({ ...prev, param_label: e.target.value }))}
@@ -860,7 +860,7 @@ export default function PlanEditor({
                             />
                           </div>
                           <div>
-                            <label className="block text-xs font-medium text-slate mb-1">Hodnota</label>
+                            <label className="block text-sm font-medium text-navy mb-1.5">Hodnota</label>
                             <Input
                               value={paramForm.value}
                               onChange={e => setParamForm(prev => ({ ...prev, value: e.target.value }))}
@@ -870,7 +870,7 @@ export default function PlanEditor({
                           </div>
                         </div>
                         <div>
-                          <label className="block text-xs font-medium text-slate mb-1">Poznámka (volitelné)</label>
+                          <label className="block text-sm font-medium text-navy mb-1.5">Poznámka (volitelné)</label>
                           <Input
                             value={paramForm.note}
                             onChange={e => setParamForm(prev => ({ ...prev, note: e.target.value }))}
@@ -886,7 +886,7 @@ export default function PlanEditor({
                               setAddingParamForVariant(null)
                               setParamForm({ param_label: '', value: '', note: '' })
                             }}
-                            className="rounded-card text-xs"
+                            className="rounded-pill text-sm"
                           >
                             Zrušit
                           </Button>
@@ -894,7 +894,7 @@ export default function PlanEditor({
                             size="sm"
                             onClick={() => handleAddParam(variant.id)}
                             disabled={saving || !paramForm.param_label.trim() || !paramForm.value.trim()}
-                            className="text-white rounded-card text-xs"
+                            className="text-white rounded-pill text-sm"
                             style={{ backgroundColor: BARVY.mint }}
                           >
                             Přidat

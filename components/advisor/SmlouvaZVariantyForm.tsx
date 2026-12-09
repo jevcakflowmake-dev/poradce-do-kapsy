@@ -170,7 +170,7 @@ export default function SmlouvaZVariantyForm({
   }
 
   return (
-    <form onSubmit={handleSubmit(odeslat)} noValidate className="space-y-5">
+    <form onSubmit={handleSubmit(odeslat)} noValidate className="rounded-card shadow-card border border-line bg-surface p-6 md:p-10 space-y-10">
       <Pole id={`${id}-nazev`} popisek="Název smlouvy" chyba={errors.title?.message}>
         <Input id={`${id}-nazev`} aria-describedby={`${id}-nazev-popis`} {...register('title')} aria-invalid={errors.title ? true : undefined} />
       </Pole>

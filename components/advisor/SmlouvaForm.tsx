@@ -252,9 +252,9 @@ export default function SmlouvaForm({ clientId, smlouva }: { clientId: string; s
   }
 
   return (
-    <form onSubmit={handleSubmit(odeslat)} noValidate className="space-y-8">
+    <form onSubmit={handleSubmit(odeslat)} noValidate className="rounded-card shadow-card border border-line bg-surface p-6 md:p-10 space-y-10">
       <fieldset className="space-y-5">
-        <legend className="font-display text-navy text-lead mb-4">Smlouva</legend>
+        <legend className="font-display text-navy text-h3 mb-4">Smlouva</legend>
         <Pole id={`${id}-nazev`} popisek="Název smlouvy" napoveda="Tak ji klient uvidí v přehledu, třeba „Životní pojištění ŽIVOT+“." chyba={errors.title?.message}>
           <Input id={`${id}-nazev`} aria-describedby={`${id}-nazev-popis`} {...register('title')} aria-invalid={errors.title ? true : undefined} />
         </Pole>
@@ -315,7 +315,7 @@ export default function SmlouvaForm({ clientId, smlouva }: { clientId: string; s
       </fieldset>
 
       <fieldset className="space-y-5">
-        <legend className="font-display text-navy text-lead mb-4">Platba</legend>
+        <legend className="font-display text-navy text-h3 mb-4">Platba</legend>
         <div className="grid gap-5 sm:grid-cols-2">
           <Pole
             id={`${id}-castka`}
@@ -362,7 +362,7 @@ export default function SmlouvaForm({ clientId, smlouva }: { clientId: string; s
 
       {!zVarianty && typ === 'insurance' && (
         <fieldset>
-          <legend className="font-display text-navy text-lead">Krytí</legend>
+          <legend className="font-display text-navy text-h3">Krytí</legend>
           <p className="text-sm text-slate mt-1 mb-4 text-pretty">
             Zaškrtněte, co smlouva kryje, a doplňte částku. Volba u položky říká, od kdy nebo jak se plní.
           </p>
@@ -400,7 +400,7 @@ export default function SmlouvaForm({ clientId, smlouva }: { clientId: string; s
                                   aria-label={`${p.popisek} – volba`}
                                   value={stav.moznost}
                                   onChange={(e) => upravPolozku(p.id, { moznost: e.target.value })}
-                                  className="h-10 rounded-input border border-line bg-surface px-3 text-sm text-navy focus:outline-none focus:border-mint focus:ring-4 focus:ring-mint/20"
+                                  className="h-11 rounded-input border border-line bg-surface px-3 text-base text-navy focus:outline-none focus:border-mint focus:ring-4 focus:ring-mint/20"
                                 >
                                   <option value="">Vyberte…</option>
                                   {p.moznosti.map((m) => (
@@ -436,7 +436,7 @@ export default function SmlouvaForm({ clientId, smlouva }: { clientId: string; s
 
       {!zVarianty && (
         <fieldset className="space-y-5">
-          <legend className="font-display text-navy text-lead mb-4">Kontakty a popis</legend>
+          <legend className="font-display text-navy text-h3 mb-4">Kontakty a popis</legend>
           <div className="grid gap-5 sm:grid-cols-2">
             <Pole id={`${id}-hlaseni`} popisek="Hlášení pojistné události" napoveda="Telefon nebo odkaz, nepovinné." chyba={errors.hlaseni?.message}>
               <Input id={`${id}-hlaseni`} aria-describedby={`${id}-hlaseni-popis`} {...register('hlaseni')} />
@@ -458,7 +458,7 @@ export default function SmlouvaForm({ clientId, smlouva }: { clientId: string; s
       )}
 
       <fieldset className="space-y-5">
-        <legend className="font-display text-navy text-lead mb-4">Soubor a odkaz</legend>
+        <legend className="font-display text-navy text-h3 mb-4">Soubor a odkaz</legend>
         <Pole
           id={`${id}-pdf`}
           popisek="Smlouva v PDF"

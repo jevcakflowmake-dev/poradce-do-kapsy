@@ -5,7 +5,6 @@ import { useRouter } from 'next/navigation'
 import { AlertTriangle, Check, Loader2, X } from 'lucide-react'
 import { formatDate, plural } from '@/lib/utils'
 import { SECTIONS } from '@/lib/analysis-sections'
-import { BARVY } from '@/lib/barvy'
 
 interface Props {
   submissionId: string
@@ -128,8 +127,7 @@ export default function PendingSubmission({
             type="button"
             onClick={() => decide('apply')}
             disabled={busy !== null}
-            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-pill font-semibold text-white text-sm transition-opacity disabled:opacity-50 hover:opacity-90"
-            style={{ background: BARVY.navy }}
+            className="inline-flex items-center gap-2 h-11 px-5 rounded-pill font-semibold bg-mint text-navy text-base transition-colors disabled:opacity-50 hover:bg-mint-dark"
           >
             {busy === 'apply' ? <Loader2 className="w-4 h-4 animate-spin" /> : <Check className="w-4 h-4" />}
             Přijmout a přepsat analýzu
