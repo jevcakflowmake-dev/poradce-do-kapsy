@@ -24,12 +24,15 @@ export default async function NovinkyPage() {
 
   return (
     <div className="min-h-screen bg-cream">
-      <SiteHeader naUvod />
+      <SiteHeader naUvod plovouci />
       <main>
         <section className="relative overflow-hidden bg-navy text-cream textura-navy">
-          <div className={`relative ${OBAL} pt-14 pb-16 md:pt-20 md:pb-24`}>
-            <h1 className="font-display text-h2 md:text-display text-cream text-balance max-w-4xl">Novinky z finančního světa</h1>
-            <p className="mt-6 text-lead text-cream/80 max-w-2xl text-pretty">
+          {/* Horní odsazení počítá s plovoucí hlavičkou. */}
+          <div className={`relative ${OBAL} pt-32 pb-16 md:pt-40 md:pb-24 text-center`}>
+            <h1 className="mx-auto font-display text-h2 md:text-display text-cream text-balance max-w-4xl">
+              Novinky z <span className="zvyrazneni">finančního světa</span>
+            </h1>
+            <p className="mx-auto mt-6 text-lead text-cream/80 max-w-2xl text-pretty">
               Co se změnilo u bank, pojišťoven a na trhu a co to znamená pro vaše peníze. Krátce a bez odborných slov.
             </p>
           </div>

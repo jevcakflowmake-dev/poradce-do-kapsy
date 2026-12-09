@@ -51,10 +51,10 @@ export default async function NovinkaPage({ params }: Props) {
 
   return (
     <div className="min-h-screen bg-cream">
-      <SiteHeader naUvod />
+      <SiteHeader naUvod plovouci />
       <main>
-        <article className={`${OBAL} pt-10 pb-20 md:pt-14 md:pb-28`}>
-          <div className="max-w-3xl">
+        <article className={`${OBAL} pt-28 pb-20 md:pt-36 md:pb-28`}>
+          <div className="mx-auto max-w-3xl">
             <Link
               href="/novinky"
               className="inline-flex items-center gap-1.5 text-base font-semibold text-navy rounded-pill hover:underline underline-offset-4 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-mint/40"

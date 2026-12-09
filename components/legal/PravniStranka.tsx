@@ -1,5 +1,7 @@
 import Link from 'next/link'
 import { ArrowLeft } from 'lucide-react'
+import SiteHeader from '@/components/landing/SiteHeader'
+import SiteFooter from '@/components/landing/SiteFooter'
 
 /**
  * Společná kostra právních stránek (zásady, cookies, obchodní podmínky).
@@ -22,15 +24,10 @@ export function PravniStranka({
 }) {
   return (
     <div className="min-h-screen bg-cream">
-      <div className="px-6 md:px-10 lg:px-16 xl:px-20 py-16 md:py-24">
+      <SiteHeader naUvod plovouci />
+      {/* Horní odsazení počítá s plovoucí hlavičkou. */}
+      <main className="px-6 md:px-10 lg:px-16 xl:px-20 pt-32 pb-16 md:pt-40 md:pb-24">
         <div className="max-w-3xl mx-auto">
-          <Link
-            href="/"
-            className="inline-flex items-center gap-2 text-base text-slate hover:text-navy transition-colors mb-12 rounded-pill focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-mint/40"
-          >
-            <ArrowLeft className="w-4 h-4" aria-hidden />
-            Zpět na úvod
-          </Link>
 
           <p className="flex items-center gap-3 text-xs tracking-[0.3em] uppercase text-slate mb-6">
             <span className="inline-block w-10 h-px bg-mint" aria-hidden />
@@ -54,7 +51,8 @@ export function PravniStranka({
             </Link>
           </div>
         </div>
-      </div>
+      </main>
+      <SiteFooter naUvod />
     </div>
   )
 }
