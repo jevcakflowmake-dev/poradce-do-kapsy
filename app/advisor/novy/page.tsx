@@ -12,8 +12,8 @@ export default async function NovyKlientPage() {
 
   return (
     <div className="min-h-screen bg-cream">
-      <nav className="bg-surface border-b border-line px-6 md:px-10 lg:px-16 xl:px-20 py-4 sticky top-0 z-30">
-        <div className="max-w-8xl mx-auto flex items-center gap-3">
+      <nav className="sticky top-0 z-30 px-3 pt-3">
+        <div className="mx-auto max-w-6xl min-h-14 rounded-pill bg-surface border border-line shadow-card pl-5 pr-2.5 py-2 flex items-center gap-3">
           <Link
             href="/advisor/klienti"
             className="inline-flex items-center gap-1 text-slate hover:text-navy transition-colors text-sm font-medium"
@@ -23,7 +23,7 @@ export default async function NovyKlientPage() {
             <span className="sr-only sm:hidden">Zpět na seznam klientů</span>
           </Link>
           <div className="h-6 w-px bg-line mx-1 hidden sm:block" />
-          <span className="font-semibold text-navy flex-1 truncate">Nový klient</span>
+          <span className="font-semibold text-navy flex-1 truncate pr-3">Nový klient</span>
         </div>
       </nav>
       <div className="max-w-shell mx-auto px-6 md:px-10 lg:px-16 xl:px-20 py-10 md:py-14">

@@ -209,7 +209,7 @@ export default async function PrehledPage({ searchParams }: PageProps) {
     <div>
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <h1 className="font-display text-h2 text-navy">Přehled</h1>
+          <h1 className="font-display text-h2 md:text-display text-navy">Přehled</h1>
           <p className="mt-1 text-base text-slate">
             {aktivnich} {plural(aktivnich, 'aktivní klient', 'aktivní klienti', 'aktivních klientů')}
             {ukoly.length > 0 && ` · ${ukoly.length} ${plural(ukoly.length, 'věc', 'věci', 'věcí')} k vyřízení`}

@@ -105,7 +105,7 @@ export default async function KlientiPage({ searchParams }: PageProps) {
     <div>
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <h1 className="font-display text-h2 text-navy">Klienti</h1>
+          <h1 className="font-display text-h2 md:text-display text-navy">Klienti</h1>
           <p className="mt-1 text-base text-slate">
             {klienti.length} {plural(klienti.length, 'klient', 'klienti', 'klientů')}
             {vStavu.archiv > 0 && `, z toho ${vStavu.archiv} v archivu`}

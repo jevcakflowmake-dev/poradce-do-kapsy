@@ -78,8 +78,8 @@ export default async function AdvisorPlanPage({ params }: { params: Promise<{ cl
   return (
     <div className="min-h-screen bg-cream">
       {/* Navbar */}
-      <nav className="bg-surface border-b border-line px-6 md:px-10 lg:px-16 xl:px-20 py-4 sticky top-0 z-30">
-        <div className="max-w-8xl mx-auto flex items-center gap-3">
+      <nav className="sticky top-0 z-30 px-3 pt-3">
+        <div className="mx-auto max-w-6xl min-h-14 rounded-pill bg-surface border border-line shadow-card pl-5 pr-2.5 py-2 flex items-center gap-3">
           <Link
             href={`/advisor/${clientId}`}
             className="inline-flex items-center gap-1 text-slate hover:text-navy transition-colors text-sm font-medium"
@@ -88,12 +88,12 @@ export default async function AdvisorPlanPage({ params }: { params: Promise<{ cl
             <span className="hidden sm:inline">Detail</span>
           </Link>
           <div className="h-6 w-px bg-line mx-1 hidden sm:block" />
-          <span className="font-semibold text-navy flex-1 truncate">
+          <span className="font-semibold text-navy flex-1 truncate pr-3">
             {clientName} · Finanční plán
           </span>
           <Link
             href={`/advisor/zpravy?klient=${clientId}`}
-            className="inline-flex items-center gap-2 px-3.5 py-2 rounded-card text-sm font-semibold text-white"
+            className="inline-flex items-center gap-2 h-10 px-4 rounded-pill text-sm font-semibold text-white"
             style={{ background: BARVY.navy }}
           >
             <MessageCircle className="w-4 h-4" />
