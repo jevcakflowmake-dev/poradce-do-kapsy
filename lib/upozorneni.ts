@@ -109,13 +109,15 @@ function html(z: Zprava, odkaz: string, obal: Obal): string {
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light"><title>${escapuj(z.predmet)}</title></head>
 <body style="margin:0;padding:0;background-color:#F6F5F1;">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color:#F6F5F1;"><tr><td align="center" style="padding:32px 16px;">
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:560px;background-color:#FFFFFF;border:1px solid #E2E0D9;border-radius:12px;"><tr>
-<td style="padding:32px 28px;font-family:${PISMO};color:#0F2A44;">
-<table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr>
-<td width="20" height="20" style="width:20px;height:20px;background-color:#1FB58F;border-radius:6px;font-size:0;line-height:0;">&nbsp;</td>
-<td style="padding-left:10px;font-family:${PISMO};font-size:15px;font-weight:600;color:#0F2A44;">Poradce do kapsy</td>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:560px;background-color:#FFFFFF;border:1px solid #E2E0D9;border-radius:20px;"><tr>
+<td style="padding:28px 28px 32px;background-color:#0F2A44;border-radius:19px 19px 0 0;">
+<table role="presentation" cellpadding="0" cellspacing="0" border="0" style="background-color:#FFFFFF;border-radius:999px;"><tr>
+<td style="padding:8px 0 8px 10px;"><table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr><td width="22" height="22" style="width:22px;height:22px;background-color:#1FB58F;border-radius:7px;font-size:0;line-height:0;">&nbsp;</td></tr></table></td>
+<td style="padding:8px 16px 8px 9px;font-family:${PISMO};font-size:15px;font-weight:700;color:#0F2A44;">Poradce do kapsy</td>
 </tr></table>
-<h1 style="margin:28px 0 12px;font-family:${PISMO};font-size:22px;line-height:1.3;font-weight:700;color:#0F2A44;">${escapuj(z.nadpis)}</h1>
+<h1 style="margin:28px 0 0;font-family:${PISMO};font-size:30px;line-height:1.15;font-weight:700;letter-spacing:-0.02em;color:#F6F5F1;">${escapuj(z.nadpis)}</h1>
+</td></tr>
+<tr><td style="padding:28px 28px 32px;font-family:${PISMO};color:#0F2A44;">
 ${[obal.pozdrav, ...z.odstavce].filter((t): t is string => Boolean(t)).map(odstavec).join('\n')}
 ${z.tlacitko ? `<table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin:8px 0 24px;"><tr>
 <td style="border-radius:999px;background-color:#1FB58F;"><a href="${escapuj(odkaz)}" style="display:inline-block;padding:14px 28px;font-family:${PISMO};font-size:16px;font-weight:600;color:#0F2A44;text-decoration:none;border-radius:999px;">${escapuj(z.tlacitko)}</a></td>
