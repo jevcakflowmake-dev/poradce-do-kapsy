@@ -27,10 +27,10 @@ const SLOUPCE = 'md:grid-cols-[minmax(0,2fr)_9rem_minmax(0,1.2fr)_7rem_1rem]'
  */
 export default function SeznamKlientu({ klienti }: { klienti: RadekKlienta[] }) {
   return (
-    <div className="mt-6 rounded-card border border-line bg-surface overflow-hidden">
+    <div className="mt-6 rounded-card shadow-card border border-line bg-surface overflow-hidden">
       <div
         aria-hidden
-        className={`hidden md:grid ${SLOUPCE} gap-4 px-6 py-3 bg-cream border-b border-line text-[11px] font-semibold text-slate tracking-[0.15em] uppercase`}
+        className={`hidden md:grid ${SLOUPCE} gap-4 px-6 py-3 bg-cream border-b border-line text-xs font-semibold text-slate tracking-[0.15em] uppercase`}
       >
         <span>Klient</span>
         <span>Stav</span>

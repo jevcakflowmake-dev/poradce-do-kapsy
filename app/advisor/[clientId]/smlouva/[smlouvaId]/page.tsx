@@ -38,7 +38,7 @@ export default async function UpravaSmlouvyPage({
       <HlavickaPodstranky clientId={clientId} jmeno={jmeno} nazev="Smlouva" />
       <div className="max-w-shell mx-auto px-6 md:px-10 lg:px-16 xl:px-20 py-10 md:py-14">
         <header className="mb-8">
-          <p className="text-xs tracking-[0.3em] uppercase text-slate mb-2">
+          <p className="text-sm font-bold tracking-[0.2em] uppercase text-slate mb-2">
             Smlouvy · {obsah?.zVarianty ? 'převedená z plánu' : 'úprava'}
           </p>
           <h1 className="font-display text-navy text-h2 md:text-display text-balance">{radek.title}</h1>
@@ -51,7 +51,7 @@ export default async function UpravaSmlouvyPage({
         </header>
 
         <div className="grid gap-8 lg:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)] items-start">
-          <div className="rounded-card border border-line bg-surface p-6 md:p-8">
+          <div className="rounded-card shadow-card border border-line bg-surface p-6 md:p-8">
             {obsah ? (
               <SmlouvaForm
                 clientId={clientId}

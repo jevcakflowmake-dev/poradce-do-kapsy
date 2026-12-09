@@ -351,7 +351,7 @@ export default async function ClientDetailPage({
 
         {/* Hero header s jménem + status control */}
         <header>
-          <p className="text-xs tracking-[0.3em] uppercase text-slate mb-2">Klient · profil a aktivita</p>
+          <p className="text-sm font-bold tracking-[0.2em] uppercase text-slate mb-2">Klient · profil a aktivita</p>
           <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-4">
             <h1
               className="font-display text-navy text-h2 md:text-display"
@@ -404,7 +404,7 @@ export default async function ClientDetailPage({
 
         <section className="grid md:grid-cols-2 gap-5">
           {/* Profil */}
-          <div className="bg-surface rounded-card border border-line p-6 md:p-7">
+          <div className="bg-surface rounded-card shadow-card border border-line p-6 md:p-7">
             <div className="flex items-center justify-between mb-5">
               <h2
                 className="font-display text-navy text-h3"
@@ -478,8 +478,8 @@ export default async function ClientDetailPage({
 
           {/* Ruční smlouva má vlastní stránku – formulář s platbou, krytím a kontakty
               by detail klienta natáhl na dvojnásobek. */}
-          <div className="rounded-card border border-line bg-surface p-6 md:p-7">
-            <p className="text-xs tracking-[0.25em] uppercase text-slate mb-1.5">Smlouvy · ručně</p>
+          <div className="rounded-card shadow-card border border-line bg-surface p-6 md:p-7">
+            <p className="text-sm font-bold tracking-[0.2em] uppercase text-slate mb-1.5">Smlouvy · ručně</p>
             <h2 className="font-display text-navy text-h3">Přidat smlouvu</h2>
             <p className="mt-2 text-base text-slate text-pretty">
               Smlouva, kterou klient už má odjinud nebo kterou jste sjednali mimo plán. Klient ji uvidí v sekci Moje
@@ -527,7 +527,7 @@ export default async function ClientDetailPage({
         {vyhodnoceni && (
           <section>
             <div className="mb-5">
-              <p className="text-xs tracking-[0.3em] uppercase text-slate mb-1">vyhodnocení</p>
+              <p className="text-sm font-bold tracking-[0.2em] uppercase text-slate mb-1">vyhodnocení</p>
               <h2 className="font-display text-navy text-h3">Co z analýzy vychází</h2>
               <p className="text-base text-slate mt-2 max-w-2xl">
                 Orientační výpočet z odpovědí klienta. Není to nabídka – čísla i konstanty je
@@ -541,7 +541,7 @@ export default async function ClientDetailPage({
                 {vyhodnoceni.flags.map((f: string) => (
                   <li
                     key={f}
-                    className="flex gap-3 rounded-card border border-line border-l-4 border-l-amber bg-surface p-4 text-base text-navy"
+                    className="flex gap-3 rounded-card shadow-card border border-line border-l-4 border-l-amber bg-surface p-4 text-base text-navy"
                   >
                     <AlertTriangle className="w-5 h-5 shrink-0 text-navy mt-0.5" strokeWidth={1.8} aria-hidden />
                     <span>{f}</span>
@@ -615,7 +615,7 @@ export default async function ClientDetailPage({
         <section>
           <div className="flex items-end justify-between mb-5">
             <div>
-              <p className="text-xs tracking-[0.3em] uppercase text-slate mb-1">analýza</p>
+              <p className="text-sm font-bold tracking-[0.2em] uppercase text-slate mb-1">analýza</p>
               <h2
                 className="font-display text-navy text-h3"
               >
@@ -632,7 +632,7 @@ export default async function ClientDetailPage({
           </div>
 
           {!hasAnalysis ? (
-            <div className="bg-surface rounded-card border border-line p-10 text-center text-slate text-sm">
+            <div className="bg-surface rounded-card shadow-card border border-line p-10 text-center text-slate text-base">
               Klient zatím nevyplnil analýzu
             </div>
           ) : (
@@ -640,7 +640,7 @@ export default async function ClientDetailPage({
               {Object.entries(analysisResponses).map(([sectionId, answers]) => (
                 <div
                   key={sectionId}
-                  className="bg-surface rounded-card border border-line p-6"
+                  className="bg-surface rounded-card shadow-card border border-line p-6"
                 >
                   <h3
                     className="font-display text-navy mb-4 text-lead"
@@ -674,7 +674,7 @@ export default async function ClientDetailPage({
 
           {/* Dokumenty od klienta – privátní bucket, odkaz přes signed URL */}
           {analysisFiles.length > 0 && (
-            <div className="mt-4 bg-surface rounded-card border border-line p-6">
+            <div className="mt-4 bg-surface rounded-card shadow-card border border-line p-6">
               <h3
                 className="font-display text-navy mb-4 text-lead"
               >
@@ -705,7 +705,7 @@ export default async function ClientDetailPage({
         <section id="reakce" className="scroll-mt-24">
           <div className="flex items-end justify-between mb-5">
             <div>
-              <p className="text-xs tracking-[0.3em] uppercase text-slate mb-1">reakce na plán</p>
+              <p className="text-sm font-bold tracking-[0.2em] uppercase text-slate mb-1">reakce na plán</p>
               <h2
                 className="font-display text-navy text-h3"
               >
@@ -724,13 +724,13 @@ export default async function ClientDetailPage({
           </div>
 
           {!hasAnyReaction ? (
-            <div className="bg-surface rounded-card border border-line p-10 text-center text-slate text-sm">
+            <div className="bg-surface rounded-card shadow-card border border-line p-10 text-center text-slate text-base">
               Klient zatím na plán nereagoval
             </div>
           ) : (
             <div className="grid md:grid-cols-2 gap-4">
               {/* Sekce */}
-              <div className="bg-surface rounded-card border border-line p-6 md:p-7">
+              <div className="bg-surface rounded-card shadow-card border border-line p-6 md:p-7">
                 <h3
                   className="font-display text-navy mb-5 text-lead"
                 >
@@ -792,7 +792,7 @@ export default async function ClientDetailPage({
               </div>
 
               {/* Vybrané varianty */}
-              <div className="bg-surface rounded-card border border-line p-6 md:p-7">
+              <div className="bg-surface rounded-card shadow-card border border-line p-6 md:p-7">
                 <h3
                   className="font-display text-navy mb-5 flex items-center gap-2 text-lead"
                 >
@@ -816,7 +816,7 @@ export default async function ClientDetailPage({
                           <div className="font-semibold text-navy text-sm truncate">
                             {row.plan_variants?.company || 'Varianta'}
                           </div>
-                          <div className="text-[11px] text-slate uppercase tracking-[0.15em] mt-0.5">
+                          <div className="text-xs text-slate uppercase tracking-[0.15em] mt-0.5">
                             {SECTION_LABELS[row.plan_variants?.section ?? ''] || ''} ·{' '}
                             {formatDate(row.selected_at)}
                           </div>
@@ -825,7 +825,7 @@ export default async function ClientDetailPage({
                           <span className="font-display text-navy text-lg">
                             {row.plan_variants?.monthly_payment}
                           </span>
-                          <div className="text-[11px] text-slate uppercase tracking-[0.1em]">
+                          <div className="text-xs text-slate uppercase tracking-[0.1em]">
                             / měsíc
                           </div>
                         </div>
@@ -858,7 +858,7 @@ export default async function ClientDetailPage({
         <section>
           <div className="flex items-end justify-between mb-5">
             <div>
-              <p className="text-xs tracking-[0.3em] uppercase text-slate mb-1">Moje smlouvy klienta</p>
+              <p className="text-sm font-bold tracking-[0.2em] uppercase text-slate mb-1">Moje smlouvy klienta</p>
               <h2 className="font-display text-navy text-h3">Smlouvy</h2>
             </div>
             {proposals && proposals.length > 0 && (
@@ -869,24 +869,24 @@ export default async function ClientDetailPage({
           </div>
 
           {!proposals || proposals.length === 0 ? (
-            <div className="bg-surface rounded-card border border-line p-10 text-center text-slate text-sm">
+            <div className="bg-surface rounded-card shadow-card border border-line p-10 text-center text-slate text-base">
               Zatím žádné smlouvy
             </div>
           ) : (
-            <div className="bg-surface rounded-card border border-line overflow-hidden">
+            <div className="bg-surface rounded-card shadow-card border border-line overflow-hidden">
               <table className="w-full">
                 <thead>
                   <tr className="border-b border-line bg-cream">
-                    <th className="text-left text-[11px] font-semibold text-slate tracking-[0.15em] uppercase px-5 py-4">
+                    <th className="text-left text-xs font-semibold text-slate tracking-[0.15em] uppercase px-5 py-4">
                       Název
                     </th>
-                    <th className="text-left text-[11px] font-semibold text-slate tracking-[0.15em] uppercase px-4 py-4">
+                    <th className="text-left text-xs font-semibold text-slate tracking-[0.15em] uppercase px-4 py-4">
                       Typ
                     </th>
-                    <th className="text-left text-[11px] font-semibold text-slate tracking-[0.15em] uppercase px-4 py-4">
+                    <th className="text-left text-xs font-semibold text-slate tracking-[0.15em] uppercase px-4 py-4">
                       Stav
                     </th>
-                    <th className="text-left text-[11px] font-semibold text-slate tracking-[0.15em] uppercase px-5 py-4">
+                    <th className="text-left text-xs font-semibold text-slate tracking-[0.15em] uppercase px-5 py-4">
                       Datum
                     </th>
                   </tr>
@@ -947,7 +947,7 @@ function Castka({
   poznamka?: string
 }) {
   return (
-    <div className="bg-surface rounded-card border border-line p-5">
+    <div className="bg-surface rounded-card shadow-card border border-line p-5">
       <p className="text-base text-slate">{popisek}</p>
       <p className="font-display text-navy text-lead mt-1 tabular-nums">{hodnota}</p>
       {poznamka && <p className="text-base text-slate mt-1">{poznamka}</p>}

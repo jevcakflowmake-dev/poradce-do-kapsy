@@ -8,7 +8,7 @@ import { CLIENT_STATUS_VALUES, CLIENT_STATUS_META } from '@/lib/utils'
  */
 export default function PipelineSouhrn({ vStavu }: { vStavu: Record<string, number> }) {
   return (
-    <section aria-labelledby="pipeline" className="rounded-card border border-line bg-surface overflow-hidden">
+    <section aria-labelledby="pipeline" className="rounded-card shadow-card border border-line bg-surface overflow-hidden">
       <h2 id="pipeline" className="font-display text-navy text-h3 px-5 md:px-6 pt-5 md:pt-6 pb-4">
         Pipeline
       </h2>

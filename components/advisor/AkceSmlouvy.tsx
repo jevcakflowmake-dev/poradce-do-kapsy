@@ -56,7 +56,7 @@ export default function AkceSmlouvy({
   return (
     <div className="space-y-6">
       {lzeUkoncit && (
-        <section aria-labelledby={`${uid}-ukonceni`} className="rounded-card border border-line bg-surface p-6">
+        <section aria-labelledby={`${uid}-ukonceni`} className="rounded-card shadow-card border border-line bg-surface p-6">
           <h2 id={`${uid}-ukonceni`} className="font-display text-navy text-lead">
             {ukonceno ? 'Smlouva je ukončená' : 'Ukončit smlouvu'}
           </h2>

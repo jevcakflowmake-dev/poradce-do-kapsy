@@ -59,7 +59,7 @@ export default function ZverejneniPlanu({
   }
 
   return (
-    <div className="rounded-card border border-line bg-surface p-5 md:p-6" aria-live="polite">
+    <div className="rounded-card shadow-card border border-line bg-surface p-5 md:p-6" aria-live="polite">
       <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
         <div className="min-w-0">
           <p className="flex items-center gap-2 font-semibold text-navy">

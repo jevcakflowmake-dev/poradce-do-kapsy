@@ -97,7 +97,7 @@ export default function PoznamkyKlienta({ clientId, poznamky }: { clientId: stri
   return (
     <section aria-labelledby={`${uid}-nadpis`}>
       <div className="mb-5">
-        <p className="text-xs tracking-[0.3em] uppercase text-slate mb-1">jen pro vás</p>
+        <p className="text-sm font-bold tracking-[0.2em] uppercase text-slate mb-1">jen pro vás</p>
         <h2 id={`${uid}-nadpis`} className="font-display text-navy text-h3">
           Poznámky
         </h2>
@@ -107,7 +107,7 @@ export default function PoznamkyKlienta({ clientId, poznamky }: { clientId: stri
         </p>
       </div>
 
-      <div className="rounded-card border border-line bg-surface p-5 md:p-6">
+      <div className="rounded-card shadow-card border border-line bg-surface p-5 md:p-6">
         <form onSubmit={ulozit}>
           <label htmlFor={`${uid}-text`} className="sr-only">
             Nová poznámka

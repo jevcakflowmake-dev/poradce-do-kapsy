@@ -105,8 +105,8 @@ export default function DoporuceniKlienta({
   const formularOtevreny = prirazuje || (!odKoho && Boolean(uvedeneJmeno))
 
   return (
-    <section id="doporuceni" aria-labelledby={`${uid}-nadpis`} className="scroll-mt-24 rounded-card border border-line bg-surface p-6 md:p-7">
-      <p className="text-xs tracking-[0.25em] uppercase text-slate mb-1.5">Věrnostní body</p>
+    <section id="doporuceni" aria-labelledby={`${uid}-nadpis`} className="scroll-mt-24 rounded-card shadow-card border border-line bg-surface p-6 md:p-7">
+      <p className="text-sm font-bold tracking-[0.2em] uppercase text-slate mb-1.5">Věrnostní body</p>
       <h2 id={`${uid}-nadpis`} className="font-display text-navy text-h3">
         Doporučení
       </h2>

@@ -448,7 +448,7 @@ export default function PlanEditor({
       )}
 
       {/* Client answers collapsible */}
-      <div className="bg-surface rounded-card border border-surface overflow-hidden">
+      <div className="bg-surface rounded-card shadow-card border border-line overflow-hidden">
         <button
           onClick={() => setShowAnswers(!showAnswers)}
           className="w-full flex items-center justify-between px-5 py-4 text-left hover:bg-surface/30 transition-colors"
@@ -636,7 +636,7 @@ export default function PlanEditor({
 
         {/* Variant cards */}
         {sectionVariants.length === 0 && !showAddVariant ? (
-          <div className="bg-surface rounded-card border border-surface p-8 text-center text-slate text-sm">
+          <div className="bg-surface rounded-card shadow-card border border-line p-8 text-center text-slate text-base">
             Zatím žádné varianty pro tuto sekci.
           </div>
         ) : (
@@ -644,7 +644,7 @@ export default function PlanEditor({
             {sectionVariants.map(variant => {
               const variantParams = params.filter(p => p.variant_id === variant.id).sort((a, b) => a.sort_order - b.sort_order)
               return (
-                <div key={variant.id} className="bg-surface rounded-card border border-surface overflow-hidden">
+                <div key={variant.id} className="bg-surface rounded-card shadow-card border border-line overflow-hidden">
                   {/* Variant header */}
                   {/* Na mobilu jdou akce na druhý řádek, koš zůstává vedle názvu. */}
                   <div className="flex flex-wrap items-center gap-x-4 gap-y-2 px-5 py-4">
@@ -922,14 +922,14 @@ export default function PlanEditor({
       </div>
 
       {/* Recommendation */}
-      <div className="bg-surface rounded-card border border-surface p-5 space-y-4">
+      <div className="bg-surface rounded-card shadow-card border border-line p-5 space-y-4">
         <h3 className="font-semibold text-navy text-lg">Doporučení</h3>
         <div>
           <label className="block text-sm font-medium text-slate mb-1.5">Status</label>
           <select
             value={recStatus}
             onChange={e => setRecStatus(e.target.value as 'ok' | 'recommendation' | 'action')}
-            className="w-full h-10 rounded-card border border-line bg-surface px-3 text-sm text-navy focus:outline-none focus:ring-4 focus:ring-mint/20"
+            className="w-full h-11 rounded-input border border-line bg-surface px-3 text-base text-navy focus:outline-none focus:border-mint focus:ring-4 focus:ring-mint/20"
           >
             <option value="ok">V pořádku</option>
             <option value="recommendation">Doporučení</option>
@@ -987,7 +987,7 @@ function PoleProduktu({
         value={value}
         placeholder={placeholder}
         onChange={(e) => onChange(e.target.value)}
-        className="w-full h-10 rounded-card border border-line bg-surface px-3 text-sm text-navy focus:outline-none focus:ring-4 focus:ring-mint/20"
+        className="w-full h-11 rounded-input border border-line bg-surface px-3 text-base text-navy focus:outline-none focus:border-mint focus:ring-4 focus:ring-mint/20"
       />
     </div>
   )

@@ -101,7 +101,7 @@ export default function AccessLinkButton({ clientId, situace }: Props) {
   }
 
   return (
-    <div className="rounded-card bg-surface border border-line p-6 md:p-7">
+    <div className="rounded-card shadow-card bg-surface border border-line p-6 md:p-7">
       <div className="flex items-start gap-3 mb-4">
         <KeyRound className="w-5 h-5 text-navy shrink-0 mt-0.5" strokeWidth={1.8} />
         <div>

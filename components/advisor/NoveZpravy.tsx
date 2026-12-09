@@ -10,7 +10,7 @@ import RadekKonverzace, { Odznak, pocetNeprectenych } from '@/components/advisor
  */
 export default function NoveZpravy({ konverzace, neprecteneCelkem }: { konverzace: Konverzace[]; neprecteneCelkem: number }) {
   return (
-    <section aria-labelledby="nove-zpravy" className="rounded-card border border-line bg-surface overflow-hidden">
+    <section aria-labelledby="nove-zpravy" className="rounded-card shadow-card border border-line bg-surface overflow-hidden">
       <h2 id="nove-zpravy" className="font-display text-navy text-h3 flex items-center gap-2 px-5 md:px-6 pt-5 md:pt-6 pb-4">
         Zprávy
         {neprecteneCelkem > 0 && (

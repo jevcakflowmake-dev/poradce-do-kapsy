@@ -88,7 +88,7 @@ export default function ClientFinancialsEditor({ clientId, initial }: Props) {
   }
 
   return (
-    <section className="bg-surface rounded-card border border-line mb-6 overflow-hidden">
+    <section className="bg-surface rounded-card shadow-card border border-line mb-6 overflow-hidden">
       <button
         type="button"
         onClick={() => setOpen((v) => !v)}
@@ -146,7 +146,7 @@ export default function ClientFinancialsEditor({ clientId, initial }: Props) {
               value={data.notes ?? ''}
               onChange={(e) => update('notes', e.target.value || null)}
               rows={2}
-              className="w-full px-4 py-3 rounded-card border border-line bg-surface text-navy text-[14px] placeholder:text-slate focus:outline-none focus:border-mint focus:ring-4 focus:ring-mint/10 transition-all resize-none"
+              className="w-full px-4 py-3 rounded-input border border-line bg-surface text-navy text-base placeholder:text-slate focus:outline-none focus:border-mint focus:ring-4 focus:ring-mint/20 transition-colors resize-none"
               placeholder="Cokoliv užitečného z analýzy klienta…"
             />
           </div>
@@ -208,7 +208,7 @@ function NumField({
             const raw = e.target.value
             onChange(raw === '' ? null : Number(raw))
           }}
-          className="w-full h-10 px-3 pr-12 rounded-card border border-line bg-surface text-navy text-[15px] focus:outline-none focus:border-mint focus:ring-2 focus:ring-mint/10 transition-all"
+          className="w-full h-11 px-3 pr-12 rounded-input border border-line bg-surface text-navy text-base focus:outline-none focus:border-mint focus:ring-4 focus:ring-mint/20 transition-colors"
         />
         {suffix && (
           <span className="absolute right-3 top-1/2 -translate-y-1/2 text-xs text-slate">{suffix}</span>

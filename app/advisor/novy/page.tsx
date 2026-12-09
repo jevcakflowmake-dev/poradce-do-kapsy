@@ -28,7 +28,7 @@ export default async function NovyKlientPage() {
       </nav>
       <div className="max-w-shell mx-auto px-6 md:px-10 lg:px-16 xl:px-20 py-10 md:py-14">
         <header className="mb-8">
-          <p className="text-xs tracking-[0.3em] uppercase text-slate mb-2">Klienti · ručně</p>
+          <p className="text-sm font-bold tracking-[0.2em] uppercase text-slate mb-2">Klienti · ručně</p>
           <h1 className="font-display text-navy text-h2 md:text-display">Přidat klienta</h1>
           <p className="text-slate mt-3 max-w-2xl leading-relaxed text-pretty">
             Pro klienty, kteří se do aplikace sami neregistrovali. Založíte jim účet a můžete rovnou připravit plán
@@ -36,7 +36,7 @@ export default async function NovyKlientPage() {
             z jeho detailu.
           </p>
         </header>
-        <div className="max-w-xl rounded-card border border-line bg-surface p-6 md:p-8">
+        <div className="max-w-xl rounded-card shadow-card border border-line bg-surface p-6 md:p-8">
           <NovyKlientForm />
         </div>
       </div>

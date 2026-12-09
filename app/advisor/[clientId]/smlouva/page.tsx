@@ -78,7 +78,7 @@ export default async function SmlouvaZVariantyPage({
 
       <div className="max-w-shell mx-auto px-6 md:px-10 lg:px-16 xl:px-20 py-10 md:py-14">
         <header className="mb-8">
-          <p className="text-xs tracking-[0.3em] uppercase text-slate mb-2">Klient vybral · {varianta.company}</p>
+          <p className="text-sm font-bold tracking-[0.2em] uppercase text-slate mb-2">Klient vybral · {varianta.company}</p>
           <h1 className="font-display text-navy text-h2 md:text-display">Převést na smlouvu</h1>
           <p className="text-slate mt-3 max-w-2xl leading-relaxed text-pretty">
             Doplňte, co vzniklo podpisem – číslo smlouvy a platbu. Zbytek se vezme z varianty a klient
@@ -87,12 +87,12 @@ export default async function SmlouvaZVariantyPage({
         </header>
 
         {!typ ? (
-          <p className="rounded-card border border-line bg-surface p-6 text-base text-slate max-w-2xl">
+          <p className="rounded-card shadow-card border border-line bg-surface p-6 text-base text-slate max-w-2xl">
             Z oblasti Bydlení smlouvu převést nejde – hypotéka v sekci Moje smlouvy zatím nemá své místo.
           </p>
         ) : (
           <div className="grid gap-8 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] items-start">
-            <section aria-labelledby="doplnit" className="rounded-card border border-line bg-surface p-6 md:p-8">
+            <section aria-labelledby="doplnit" className="rounded-card shadow-card border border-line bg-surface p-6 md:p-8">
               <h2 id="doplnit" className="font-display text-navy text-h3 mb-5">
                 Údaje ze smlouvy
               </h2>
@@ -110,7 +110,7 @@ export default async function SmlouvaZVariantyPage({
             </section>
 
             <section aria-labelledby="prevezme" className="space-y-5">
-              <div className="rounded-card border border-line bg-surface p-6 md:p-8">
+              <div className="rounded-card shadow-card border border-line bg-surface p-6 md:p-8">
                 <h2 id="prevezme" className="font-display text-navy text-h3">
                   Převezme se z varianty
                 </h2>

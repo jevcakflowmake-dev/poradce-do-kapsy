@@ -155,7 +155,7 @@ export default async function KlientiPage({ searchParams }: PageProps) {
       </div>
 
       {zobrazeni.length === 0 ? (
-        <div className="mt-6 rounded-card border border-line bg-surface p-10 md:p-14 text-center">
+        <div className="mt-6 rounded-card shadow-card border border-line bg-surface p-10 md:p-14 text-center">
           <p className="font-display text-navy text-xl">
             {hledat ? 'Nikoho takového jsem nenašel.' : statusFilter ? `Ve stavu ${statusLabel(statusFilter).toLowerCase()} nikdo není.` : 'Zatím žádní klienti.'}
           </p>

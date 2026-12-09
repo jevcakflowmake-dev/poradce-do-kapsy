@@ -72,7 +72,7 @@ export default function ZpravyPoradce({
 
   return (
     <div
-      className={`rounded-card border border-line bg-surface overflow-hidden lg:grid lg:grid-cols-[20rem_minmax(0,1fr)] lg:h-[calc(100dvh-12rem)] lg:min-h-[30rem] ${
+      className={`rounded-card shadow-card border border-line bg-surface overflow-hidden lg:grid lg:grid-cols-[20rem_minmax(0,1fr)] lg:h-[calc(100dvh-12rem)] lg:min-h-[30rem] ${
         vybrana ? 'flex flex-col h-[calc(100dvh-14rem)] min-h-[24rem]' : ''
       }`}
     >

@@ -164,7 +164,7 @@ export default function IncomeProtectionEditor({ clientId, initial, monthlyIncom
   }
 
   return (
-    <section className="bg-surface rounded-card border border-line mb-6 overflow-hidden">
+    <section className="bg-surface rounded-card shadow-card border border-line mb-6 overflow-hidden">
       <button
         type="button"
         onClick={() => setOpen((v) => !v)}
@@ -271,7 +271,7 @@ function VariantCard({
   const idPartneru = useId()
   const partner = partnerPodleNazvu(variant.company)
   return (
-    <div className="rounded-card border border-line p-4 md:p-5 bg-surface">
+    <div className="rounded-card shadow-card border border-line p-4 md:p-5 bg-surface">
       <div className="flex items-center justify-between mb-4">
         <h3 className="text-sm font-semibold text-navy">Varianta {index + 1}</h3>
         {canRemove && (
@@ -361,8 +361,8 @@ function VariantCard({
         {RISK_GROUPS.map((g) => {
           const risks = RISK_DEFS.filter((r) => r.group === g.id)
           return (
-            <div key={g.id} className="rounded-card bg-surface border border-line p-3">
-              <div className="text-[11px] uppercase tracking-[0.15em] text-slate mb-2">{g.label}</div>
+            <div key={g.id} className="rounded-card shadow-card bg-surface border border-line p-3">
+              <div className="text-xs uppercase tracking-[0.15em] text-slate mb-2">{g.label}</div>
               <div className="grid grid-cols-1 md:grid-cols-3 gap-2">
                 {risks.map((r) => (
                   <div key={r.key} className="space-y-1.5">
@@ -424,7 +424,7 @@ function VolbaRizika({
       aria-label={`${def.label} – volba`}
       value={value}
       onChange={(e) => onChange(e.target.value)}
-      className="w-full h-9 px-2.5 rounded-card border border-line bg-surface text-navy text-sm focus:outline-none focus:border-mint focus:ring-2 focus:ring-mint/10 transition-all"
+      className="w-full h-10 px-2.5 rounded-input border border-line bg-surface text-navy text-base focus:outline-none focus:border-mint focus:ring-4 focus:ring-mint/20 transition-colors"
     >
       <option value="">Volba plnění…</option>
       {def.moznosti?.map((m) => (
@@ -455,7 +455,7 @@ function TextField({
         onChange={(e) => onChange(e.target.value)}
         placeholder={placeholder}
         list={list}
-        className="w-full h-10 px-3 rounded-card border border-line bg-surface text-navy text-[15px] focus:outline-none focus:border-mint focus:ring-2 focus:ring-mint/10 transition-all"
+        className="w-full h-11 px-3 rounded-input border border-line bg-surface text-navy text-base focus:outline-none focus:border-mint focus:ring-4 focus:ring-mint/20 transition-colors"
       />
     </label>
   )
@@ -481,7 +481,7 @@ function NumField({
             const raw = e.target.value
             onChange(raw === '' ? null : Number(raw))
           }}
-          className="w-full h-10 px-3 pr-14 rounded-card border border-line bg-surface text-navy text-[15px] focus:outline-none focus:border-mint focus:ring-2 focus:ring-mint/10 transition-all"
+          className="w-full h-11 px-3 pr-14 rounded-input border border-line bg-surface text-navy text-base focus:outline-none focus:border-mint focus:ring-4 focus:ring-mint/20 transition-colors"
         />
         {suffix && (
           <span className="absolute right-3 top-1/2 -translate-y-1/2 text-xs text-slate">{suffix}</span>

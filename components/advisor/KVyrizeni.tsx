@@ -16,7 +16,7 @@ export interface Ukol {
  */
 export default function KVyrizeni({ ukoly, jmeno }: { ukoly: Ukol[]; jmeno: ReadonlyMap<string, string> }) {
   return (
-    <section aria-labelledby="k-vyrizeni" className="rounded-card border border-line bg-surface p-5 md:p-6">
+    <section aria-labelledby="k-vyrizeni" className="rounded-card shadow-card border border-line bg-surface p-5 md:p-6">
       <h2 id="k-vyrizeni" className="font-display text-navy text-h3 flex items-center gap-2">
         K vyřízení
         {ukoly.length > 0 && (
