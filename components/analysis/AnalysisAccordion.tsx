@@ -74,7 +74,7 @@ export default function AnalysisAccordion({
         return (
           <div
             key={section.id}
-            className="bg-surface rounded-card border border-line overflow-hidden transition-all hover:shadow-[0_10px_30px_-10px_rgba(15,42,68,0.12)]"
+            className="bg-surface rounded-card border border-line overflow-hidden transition-all hover:shadow-[0_10px_30px_-10px_rgba(22, 36, 89,0.12)]"
           >
             <button
               type="button"

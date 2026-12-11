@@ -743,9 +743,9 @@ export default async function ClientDetailPage({
                       const row = interestMap.get(id)
                       const cfg = row
                         ? row.status === 'interested'
-                          ? { icon: CheckCircle2, color: BARVY.mintDark, bg: 'rgba(31,181,143,0.10)', border: 'rgba(31,181,143,0.30)', label: 'Mám zájem' }
+                          ? { icon: CheckCircle2, color: BARVY.mintDark, bg: 'rgba(0, 158, 226,0.10)', border: 'rgba(0, 158, 226,0.30)', label: 'Mám zájem' }
                           : row.status === 'question'
-                            ? { icon: HelpCircle, color: BARVY.mintDark, bg: 'rgba(31,181,143,0.10)', border: 'rgba(31,181,143,0.30)', label: 'Otázka' }
+                            ? { icon: HelpCircle, color: BARVY.mintDark, bg: 'rgba(0, 158, 226,0.10)', border: 'rgba(0, 158, 226,0.30)', label: 'Otázka' }
                             : { icon: Clock, color: BARVY.slate, bg: 'rgba(100,112,125,0.10)', border: 'rgba(100,112,125,0.25)', label: 'Zatím ne' }
                         : null
                       return (

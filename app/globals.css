@@ -2,13 +2,18 @@
 
 /* ============================================================
    Poradce do kapsy — designový systém
+   Od 11. 12. 2026 paleta ProfiFP (Jakub): tmavá modrá #162459 a azurová
+   #009EE2. Názvy tokenů zůstaly – `navy` je tmavá modrá, `mint` azurový
+   akcent, `cream` světlé chladné pozadí – jinak by se přepisovalo přes
+   tisíc tříd. Kontrasty: navy na azurové i azurová na navy 4,9:1 (AA),
+   bílá na azurové jen 3:1, proto je text na azurových tlačítkách navy.
    Jediný zdroj pravdy pro barvy, typografii, rádiusy a stíny.
    V komponentách se nepíšou hex hodnoty natvrdo; vždycky token.
    ============================================================ */
 
 :root {
-  --background: #F6F5F1;
-  --foreground: #0F2A44;
+  --background: #F4F6FA;
+  --foreground: #162459;
 }
 
 @theme inline {
@@ -16,30 +21,30 @@
   --color-foreground: var(--foreground);
 
   /* Primární — tmavé sekce, nadpisy na světlém pozadí */
-  --color-navy: #0F2A44;
-  --color-navy-deep: #0A1F33;
-  --color-navy-soft: #1B3B5A;
+  --color-navy: #162459;
+  --color-navy-deep: #0F1A45;
+  --color-navy-soft: #24367A;
 
   /* Akcent — CTA na tmavém pozadí, checkmarky, progress */
-  --color-mint: #1FB58F;
-  --color-mint-dark: #179A78;
+  --color-mint: #009EE2;
+  --color-mint-dark: #0086C0;
 
   /* Světlé plochy */
-  --color-cream: #F6F5F1;
-  --color-cream-deep: #EDEBE4;
+  --color-cream: #F4F6FA;
+  --color-cream-deep: #E8E9EE;
   --color-surface: #FFFFFF;
-  --color-line: #E2E0D9;
+  --color-line: #DCE0EA;
 
   /* Zvýraznění čísla — maximálně jeden prvek na obrazovku.
      Na navy má kontrast 7,9:1, na krému jen 1,7:1 — na světlém pozadí proto
      nikdy jako text, jen jako plocha (proužek, výplň, ikona). */
   --color-amber: #F2B441;
 
-  /* Sekundární text. Zadaná #7A8794 má na krému jen 3,4:1, což neprojde AA,
+  /* Sekundární text. Zadaná #818EAF má na krému jen 3,4:1, což neprojde AA,
      proto je o odstín tmavší: 4,6:1 na krému a 5,1:1 na bílé kartě.
      Původní odstín zůstává pro ikony a neaktivní stavy, kde AA neplatí. */
-  --color-slate: #64707D;
-  --color-slate-soft: #7A8794;
+  --color-slate: #5B6780;
+  --color-slate-soft: #818EAF;
 
   /* Stavy */
   --color-success: #15803D;
@@ -75,7 +80,7 @@
   --radius-pill: 999px;
 
   /* Jediný stupeň stínu. Hloubku dělá plocha a linka, ne vrstvení stínů. */
-  --shadow-card: 0 1px 2px rgba(15, 42, 68, 0.04), 0 10px 30px -18px rgba(15, 42, 68, 0.25);
+  --shadow-card: 0 1px 2px rgba(22, 36, 89, 0.04), 0 10px 30px -18px rgba(22, 36, 89, 0.25);
 
   /* Hlavní kontejner webu. Výchozí 7xl nechával na velkých monitorech
      po stranách prázdné plochy — obsah jde víc do stran. */
@@ -125,7 +130,7 @@ body {
   letter-spacing: -0.04em;
   line-height: 1;
   color: transparent;
-  -webkit-text-stroke: 1px rgba(15, 42, 68, 0.28);
+  -webkit-text-stroke: 1px rgba(22, 36, 89, 0.28);
 }
 
 
@@ -152,13 +157,13 @@ body {
 
    Alfa se píše jako rgba ze stejného důvodu jako u .section-numeral —
    tokeny v @theme alfa kanál nemají a globals.css je jediné místo,
-   kde barva smí bydlet jako číslo. Krém je rgb(246, 245, 241).
+   kde barva smí bydlet jako číslo. Krém je rgb(244, 246, 250).
 
    7 % na navy je záměrně na hraně viditelnosti: na kalibrovaném displeji
    dá ploše hloubku, na horším prostě zmizí. Víc už dělá mřížku, která
    přetahuje pozornost z nadpisu. */
 .textura-navy {
-  background-image: radial-gradient(rgba(246, 245, 241, 0.07) 1px, transparent 1px);
+  background-image: radial-gradient(rgba(244, 246, 250, 0.07) 1px, transparent 1px);
   background-size: 22px 22px;
 }
 

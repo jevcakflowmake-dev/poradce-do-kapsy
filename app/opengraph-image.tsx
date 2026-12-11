@@ -58,7 +58,7 @@ export default async function Image() {
             alignItems: 'center',
             justifyContent: 'space-between',
             paddingTop: 32,
-            borderTop: `1px solid rgba(246,245,241,0.16)`,
+            borderTop: `1px solid rgba(244, 246, 250,0.16)`,
           }}
         >
           <div style={{ display: 'flex', alignItems: 'center', gap: 16 }}>
@@ -81,7 +81,7 @@ export default async function Image() {
               {SITE_NAME}
             </div>
           </div>
-          <div style={{ fontSize: 24, color: 'rgba(246,245,241,0.7)' }}>
+          <div style={{ fontSize: 24, color: 'rgba(244, 246, 250,0.7)' }}>
             Bez schůzek, bez tlaku.
           </div>
         </div>

@@ -129,8 +129,8 @@ export const CLIENT_STATUS_META: Record<
   podepsano: {
     label: 'Podepsáno',
     dot: BARVY.mint,
-    bg: 'rgba(31,181,143,0.12)',
-    border: 'rgba(31,181,143,0.35)',
+    bg: 'rgba(0, 158, 226,0.12)',
+    border: 'rgba(0, 158, 226,0.35)',
     text: BARVY.navy,
   },
   servis: {

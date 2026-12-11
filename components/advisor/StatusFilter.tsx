@@ -91,7 +91,7 @@ function Chip({
       style={
         isActive
           ? {
-              background: style?.background ?? 'rgba(15,42,68,0.06)',
+              background: style?.background ?? 'rgba(22, 36, 89,0.06)',
               borderColor: style?.borderColor ?? BARVY.navy,
               color: style?.color ?? BARVY.navy,
             }
