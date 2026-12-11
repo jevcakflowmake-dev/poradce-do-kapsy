@@ -6,13 +6,13 @@ const ZARUKY = [
 ]
 
 /** Stejné na úvodní stránce i na stránkách oblastí, proto na jednom místě. */
-export default function Zaruky({ className = '' }: { className?: string }) {
+export default function Zaruky({ className = '', naSvetlem = false }: { className?: string; naSvetlem?: boolean }) {
   return (
     <ul className={`mx-auto grid max-w-4xl gap-8 text-center sm:grid-cols-3 sm:gap-6 ${className}`}>
       {ZARUKY.map((z) => (
         <li key={z.titul}>
-          <p className="font-display text-lg text-cream">{z.titul}</p>
-          <p className="mt-1 text-base text-cream/60 text-pretty">{z.popis}</p>
+          <p className={`font-display text-lg ${naSvetlem ? 'text-navy' : 'text-cream'}`}>{z.titul}</p>
+          <p className={`mt-1 text-base text-pretty ${naSvetlem ? 'text-slate' : 'text-cream/60'}`}>{z.popis}</p>
         </li>
       ))}
     </ul>

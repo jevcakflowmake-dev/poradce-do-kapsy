@@ -153,6 +153,36 @@ body {
    Kdo má v systému omezený pohyb, nevidí z toho nic; prohlížeč bez
    animací řízených posunem (starší Firefox) ukáže obsah rovnou. */
 
+/* Vlna v úvodu (podle stripe.com, Jakub 11. 12. 2026): šikmý pruh
+   s přechodem mezi dvěma modrými palety, který se pomalu přelévá.
+   Druhá výjimka z pravidla „žádné gradienty“ – vědomá, jen tady.
+   Je za obsahem a na mobilu v horním rohu, takže text zůstává na bílé. */
+.vlna, .vlna-mala {
+  background: linear-gradient(115deg, #009EE2 0%, #7CCDF3 28%, #162459 55%, #009EE2 78%, #BFE6FA 100%);
+  background-size: 220% 220%;
+}
+/* Počítač: pravá část úvodu se šikmým levým okrajem, který míjí nadpis
+   i tlačítka a prochází za fotkou. */
+.vlna {
+  position: absolute;
+  inset: 0 0 0 56%;
+  clip-path: polygon(22% 0, 100% 0, 100% 100%, 0 100%);
+  display: none;
+}
+@media (min-width: 1024px) { .vlna { display: block; } }
+/* Mobil: vlna jen jako podklad za fotkou, text zůstává na bílé. */
+.vlna-mala {
+  position: absolute;
+  inset: -1.5rem -1.5rem;
+  border-radius: 3rem;
+  rotate: -3deg;
+}
+@media (min-width: 1024px) { .vlna-mala { display: none; } }
+@media (prefers-reduced-motion: no-preference) {
+  .vlna, .vlna-mala { animation: vlna 16s ease-in-out infinite alternate; }
+  @keyframes vlna { to { background-position: 100% 60%; } }
+}
+
 /* Jedoucí pás textu. Obsah je v pásu dvakrát, posun o polovinu je plynulý. */
 .pas { overflow: hidden; }
 .pas-obsah { display: flex; width: max-content; }

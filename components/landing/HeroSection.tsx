@@ -30,11 +30,13 @@ const NADPIS: ReadonlyArray<{ text: string; zvyraznit?: boolean }> = [
 export default function HeroSection() {
   const roky = rokyPraxe(dnes())
   return (
-    <section className="bg-navy text-cream textura-navy overflow-hidden">
-      <div className="max-w-8xl mx-auto px-6 md:px-10 lg:px-16 xl:px-20 pt-32 pb-16 md:pt-40 md:pb-24">
+    <section className="relative bg-surface text-navy overflow-hidden">
+      {/* Animovaná vlna ve dvou modrých palety (globals.css, třída `vlna`). */}
+      <div aria-hidden className="vlna" />
+      <div className="relative max-w-8xl mx-auto px-6 md:px-10 lg:px-16 xl:px-20 pt-32 pb-16 md:pt-40 md:pb-24">
         <div className="grid items-center gap-14 lg:grid-cols-[minmax(0,1fr)_minmax(0,30rem)] lg:gap-16">
           <div className="text-center lg:text-left">
-            <h1 className="font-display text-mega text-cream">
+            <h1 className="font-display text-mega text-navy">
               {NADPIS.map((s, i) => (
                 <span key={s.text}>
                   <span className={`slovo ${s.zvyraznit ? 'zvyrazneni' : ''}`} style={{ '--i': i } as React.CSSProperties}>
@@ -43,7 +45,7 @@ export default function HeroSection() {
                 </span>
               ))}
             </h1>
-            <p className="mx-auto lg:mx-0 mt-8 max-w-xl text-lead text-cream/80 text-pretty">
+            <p className="mx-auto lg:mx-0 mt-8 max-w-xl text-lead text-slate text-pretty">
               Vyplníte analýzu za 15&nbsp;minut, do 48&nbsp;hodin dostanete návrh na míru. Bez schůzek, bez tlaku.
             </p>
             <div className="mt-10 flex flex-col items-center gap-3 sm:flex-row sm:justify-center lg:justify-start">
@@ -53,7 +55,7 @@ export default function HeroSection() {
               <a
                 href="#jak-to-funguje"
                 data-mereni-klik="klik_hero_jak_to_funguje"
-                className={buttonVariants({ variant: 'onDark', size: 'lg' })}
+                className={buttonVariants({ variant: 'outline', size: 'lg' })}
               >
                 Jak to funguje
               </a>
@@ -62,7 +64,8 @@ export default function HeroSection() {
 
           {/* Fotka se štítky. Štítky jsou ukázka z aplikace, pro čtečky ozdoba. */}
           <div className="relative mx-auto w-full max-w-sm lg:max-w-none">
-            <div className="relative aspect-4/5 overflow-hidden rounded-[2rem] border border-cream/15 bg-navy-soft">
+            <div aria-hidden className="vlna-mala" />
+            <div className="relative aspect-4/5 overflow-hidden rounded-[2rem] border border-surface bg-navy-soft shadow-card">
               {PORADCE.fotka && (
                 <Image
                   src={PORADCE.fotka}
@@ -92,8 +95,8 @@ export default function HeroSection() {
           </div>
         </div>
 
-        <Zaruky className="mt-16 md:mt-20" />
-        <p className="mt-8 text-center text-base text-cream/60">Štítky u fotky jsou ukázka z aplikace · Data v EU</p>
+        <Zaruky naSvetlem className="mt-16 md:mt-20" />
+        <p className="mt-8 text-center text-base text-slate">Štítky u fotky jsou ukázka z aplikace · Data v EU</p>
       </div>
     </section>
   )
