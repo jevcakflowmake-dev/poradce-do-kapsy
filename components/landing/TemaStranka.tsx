@@ -1,6 +1,8 @@
 import { getImageProps } from 'next/image'
 import VizitkaPoradce from '@/components/landing/VizitkaPoradce'
 import Zaruky from '@/components/landing/Zaruky'
+import Pas from '@/components/landing/Pas'
+import CislaSection from '@/components/landing/CislaSection'
 import Link from 'next/link'
 import { ArrowRight } from 'lucide-react'
 import { buttonVariants } from '@/components/ui/button'
@@ -100,7 +102,16 @@ export default function TemaStranka({ obsah }: { obsah: ObsahTematu }) {
           <div className={`relative ${OBAL} pt-32 pb-16 md:pt-40 md:pb-24`}>
             <div className="mx-auto max-w-5xl text-center">
               <VizitkaPoradce naTmavem popis="Analýzu čtu a návrh připravuji osobně." className="justify-center text-left" />
-              <h1 className="mt-10 font-display text-h2 md:text-display text-cream text-balance">{obsah.h1}</h1>
+              <h1 className="mt-10 font-display text-h2 md:text-display text-cream text-balance">
+                {/* Slova vyjedou jedno po druhém (třída `slovo`, globals.css). */}
+                {obsah.h1.split(' ').map((slovo, i) => (
+                  <span key={`${slovo}-${i}`}>
+                    <span className="slovo" style={{ '--i': i } as React.CSSProperties}>
+                      {slovo}
+                    </span>{' '}
+                  </span>
+                ))}
+              </h1>
               <p className="mx-auto mt-6 max-w-2xl text-lead text-cream/80 text-pretty">{obsah.perex}</p>
               <div className="mt-10 flex flex-col items-center gap-3 sm:flex-row sm:justify-center">
                 <Link href={`/analyza?oblast=${obsah.cesta.slice(1)}`} data-mereni-klik={obsah.udalostCta} className={buttonVariants({ size: 'lg' })}>
@@ -114,6 +125,9 @@ export default function TemaStranka({ obsah }: { obsah: ObsahTematu }) {
             </div>
           </div>
         </section>
+
+        <Pas slova={['Bez schůzek', 'Do 48 hodin', 'Zdarma', 'V mobilu']} />
+        <CislaSection />
 
         <section className="bg-cream py-20 md:py-28">
           <div className={OBAL}>
@@ -147,7 +161,7 @@ export default function TemaStranka({ obsah }: { obsah: ObsahTematu }) {
             <h2 className="mx-auto max-w-3xl text-center font-display text-h2 md:text-display text-navy text-balance">{obsah.situace.nadpis}</h2>
             <ul className="mt-10 md:mt-14 grid gap-5 md:grid-cols-3">
               {obsah.situace.karty.map((k) => (
-                <li key={k.titul} className="rounded-card border border-line bg-surface shadow-card p-7 md:p-8">
+                <li key={k.titul} className="najezd rounded-card border border-line bg-surface shadow-card p-7 md:p-8">
                   <h3 className="font-display text-h3 text-navy">{k.titul}</h3>
                   <p className="text-base text-slate mt-2 text-pretty">{k.popis}</p>
                 </li>
@@ -161,7 +175,7 @@ export default function TemaStranka({ obsah }: { obsah: ObsahTematu }) {
             <h2 className="mx-auto max-w-3xl text-center font-display text-h2 md:text-display text-navy text-balance">Jak to probíhá</h2>
             <ol className="mt-12 md:mt-16 grid gap-5 md:grid-cols-3">
               {obsah.postup.map((krok, i) => (
-                <li key={krok.titul} className="rounded-card bg-navy textura-navy p-8 md:p-10">
+                <li key={krok.titul} className="najezd rounded-card bg-navy textura-navy p-8 md:p-10">
                   <span aria-hidden className="block font-display text-display text-mint leading-none">
                     {i + 1}
                   </span>
@@ -180,7 +194,7 @@ export default function TemaStranka({ obsah }: { obsah: ObsahTematu }) {
             <p className="mx-auto text-center text-lead text-slate mt-4 max-w-2xl text-pretty">{obsah.proc.perex}</p>
             <ul className="mx-auto mt-12 md:mt-16 grid max-w-6xl gap-x-12 md:grid-cols-2">
               {obsah.proc.karty.map((k) => (
-                <li key={k.titul} className="border-t border-line py-8">
+                <li key={k.titul} className="najezd border-t border-line py-8">
                   <h3 className="text-sm font-bold uppercase tracking-[0.2em] text-navy">{k.titul}</h3>
                   <p className="text-lead text-navy mt-3 text-pretty">{k.popis}</p>
                 </li>
@@ -201,11 +215,11 @@ export default function TemaStranka({ obsah }: { obsah: ObsahTematu }) {
             <h2 className="mx-auto max-w-3xl text-center font-display text-h2 md:text-display text-navy text-balance">S čím dalším pomůžu</h2>
             <ul className="mt-10 md:mt-14 grid gap-5 md:grid-cols-2">
               {dalsi.map((t) => (
-                <li key={t.cesta}>
+                <li key={t.cesta} className="najezd">
                   <Link
                     href={t.cesta}
                     data-mereni-klik={t.udalost}
-                    className="group block h-full rounded-card border border-line bg-surface shadow-card p-7 md:p-8 transition-colors hover:border-navy/40 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-mint/40"
+                    className="group block h-full rounded-card border border-line bg-surface shadow-card p-7 md:p-8 transition-[border-color,translate] duration-200 hover:border-navy/40 hover:-translate-y-1 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-mint/40"
                   >
                     <h3 className="font-display text-h3 text-navy">{t.nazev}</h3>
                     <p className="text-base text-slate mt-2 text-pretty">{t.popis}</p>
@@ -220,6 +234,7 @@ export default function TemaStranka({ obsah }: { obsah: ObsahTematu }) {
           </div>
         </section>
 
+        <Pas tmavy zpet slova={['15 minut', 'Bez tlaku', 'Návrh na míru', 'Nic nepodepisujete']} />
         <CtaSection />
       </main>
 
