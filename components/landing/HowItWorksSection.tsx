@@ -22,7 +22,7 @@ const KROKY = [
 
 export default function HowItWorksSection() {
   return (
-    <section id="jak-to-funguje" data-mereni-videno="sekce_jak_to_funguje" className="bg-cream pb-20 md:pb-32 scroll-mt-28">
+    <section id="jak-to-funguje" data-mereni-videno="sekce_jak_to_funguje" className="bg-cream py-20 md:py-32 scroll-mt-28">
       <div className="max-w-8xl mx-auto px-6 md:px-10 lg:px-16 xl:px-20">
         <h2 className="mx-auto max-w-3xl text-center font-display text-h2 md:text-display text-navy text-balance">
           Tři kroky. Žádná schůzka.

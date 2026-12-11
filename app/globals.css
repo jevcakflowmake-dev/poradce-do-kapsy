@@ -167,6 +167,7 @@ body {
 @media (prefers-reduced-motion: no-preference) {
   .pas-obsah { animation: pas-jede 38s linear infinite; }
   .pas-zpet .pas-obsah { animation-direction: reverse; }
+  .pas-pomaly .pas-obsah { animation-duration: 70s; }
   @keyframes pas-jede { to { translate: -50% 0; } }
 
   .vznaseni { animation: vznaseni 6s ease-in-out infinite; }
