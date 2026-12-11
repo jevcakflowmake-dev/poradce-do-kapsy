@@ -147,6 +147,61 @@ body {
   box-decoration-break: clone;
 }
 
+/* ── Pohyb úvodní stránky (11. 12. 2026, Jakub: „ať je živější“) ──────────
+   Vše jen v CSS, bez knihoven: velké scrollové choreografie z webu v září
+   schválně zmizely a tohle je jejich lehká náhrada, která nestojí výkon.
+   Kdo má v systému omezený pohyb, nevidí z toho nic; prohlížeč bez
+   animací řízených posunem (starší Firefox) ukáže obsah rovnou. */
+
+/* Jedoucí pás textu. Obsah je v pásu dvakrát, posun o polovinu je plynulý. */
+.pas { overflow: hidden; }
+.pas-obsah { display: flex; width: max-content; }
+/* Každé druhé slovo pásu je ztlumené. Obrysové písmo tu nejde: Inter má
+   v proměnném řezu překrývající se tahy a obrys je ukázal uvnitř písmen. */
+.obrys { opacity: 0.45; }
+
+/* Plovoucí štítky u fotky v úvodu. */
+.vznaseni { will-change: auto; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .pas-obsah { animation: pas-jede 38s linear infinite; }
+  .pas-zpet .pas-obsah { animation-direction: reverse; }
+  @keyframes pas-jede { to { translate: -50% 0; } }
+
+  .vznaseni { animation: vznaseni 6s ease-in-out infinite; }
+  .vznaseni-2 { animation-delay: -3s; }
+  @keyframes vznaseni { 50% { translate: 0 -10px; } }
+
+  /* Nadpis v úvodu: slova vyjedou zdola jedno po druhém. Začíná na
+     průhlednosti 0,01, ne 0 – zcela průhledný text prohlížeč nepočítá
+     jako vykreslený a zhoršilo by to měřenou rychlost načtení. */
+  .slovo { display: inline-block; animation: slovo 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both; animation-delay: calc(var(--i) * 70ms); }
+  @keyframes slovo { from { opacity: 0.01; translate: 0 0.35em; } }
+
+  @supports (animation-timeline: view()) {
+    /* Najetí prvku, když se dostane na obrazovku. */
+    .najezd {
+      animation: najezd linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 45%;
+    }
+    @keyframes najezd { from { opacity: 0; translate: 0 2.5rem; } }
+
+    /* Počítané číslo: cílová hodnota je ve vlastnosti --cil. */
+    .pocitadlo {
+      animation: pocitadlo linear both;
+      animation-timeline: view();
+      animation-range: entry 10% cover 40%;
+    }
+    @keyframes pocitadlo { from { --n: 0; } }
+  }
+}
+
+/* Číslo se vypisuje z čítače, aby šlo animovat; bez animace ukazuje cíl. */
+@property --n { syntax: '<integer>'; inherits: false; initial-value: 0; }
+.pocitadlo { --n: var(--cil); counter-reset: n var(--n); }
+.pocitadlo::before { content: counter(n); }
+
 /* Jemná struktura na tmavých plochách (hero, ceník, závěrečné CTA).
    Náhrada za generovanou fotku v pozadí — nic se nestahuje a na mobilu
    to nestojí ani bajt navíc.

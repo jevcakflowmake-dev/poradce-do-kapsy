@@ -50,7 +50,7 @@ export default function ValuesSection() {
 
         <ul className="mx-auto mt-12 md:mt-16 grid max-w-6xl gap-x-12 md:grid-cols-2">
           {HODNOTY.map((h) => (
-            <li key={h.titul} className="border-t border-line py-8">
+            <li key={h.titul} className="najezd border-t border-line py-8">
               <h3 className="text-sm font-bold uppercase tracking-[0.2em] text-navy">{h.titul}</h3>
               <p className="text-lead text-navy mt-3 text-pretty">{h.popis}</p>
             </li>

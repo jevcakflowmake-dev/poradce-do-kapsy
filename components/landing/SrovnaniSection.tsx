@@ -38,7 +38,7 @@ export default function SrovnaniSection() {
               <div
                 key={r.co}
                 role="row"
-                className="grid gap-x-4 gap-y-3 rounded-card border border-cream/10 bg-navy-deep p-5 md:grid-cols-[1fr_1.2fr_1.2fr] md:items-center md:px-6"
+                className="najezd grid gap-x-4 gap-y-3 rounded-card border border-cream/10 bg-navy-deep p-5 md:grid-cols-[1fr_1.2fr_1.2fr] md:items-center md:px-6"
               >
                 <p role="rowheader" className="font-display text-lg text-cream">{r.co}</p>
                 <p role="cell" className="text-base text-cream/60 text-pretty">

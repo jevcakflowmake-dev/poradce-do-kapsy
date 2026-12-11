@@ -30,7 +30,7 @@ export default function HowItWorksSection() {
 
         <ol className="mt-12 md:mt-16 grid gap-5 md:grid-cols-3">
           {KROKY.map((krok, i) => (
-            <li key={krok.titul} className="rounded-card bg-navy textura-navy p-8 md:p-10">
+            <li key={krok.titul} className="najezd rounded-card bg-navy textura-navy p-8 md:p-10">
               <span aria-hidden className="block font-display text-display text-mint leading-none">
                 {i + 1}
               </span>

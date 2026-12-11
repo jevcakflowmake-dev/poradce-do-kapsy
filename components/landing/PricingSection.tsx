@@ -11,7 +11,7 @@ export default function PricingSection() {
       <div className="max-w-8xl mx-auto px-6 md:px-10 lg:px-16 xl:px-20">
         <div className="mx-auto max-w-3xl text-center">
           <h2 className="font-display text-h2 text-cream text-balance">Kolik to stojí? Nic.</h2>
-          <p className="font-display text-mega text-amber mt-8 leading-none">0&nbsp;Kč</p>
+          <p className="najezd font-display text-mega text-amber mt-8 leading-none">0&nbsp;Kč</p>
           <p className="text-base text-cream/60 mt-4">za analýzu i za návrh</p>
 
           <div className="mt-12 space-y-5 text-left text-lead text-cream/80 text-pretty">

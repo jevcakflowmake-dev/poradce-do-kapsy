@@ -7,6 +7,8 @@ import HeroSection from '@/components/landing/HeroSection'
 import ProblemSection from '@/components/landing/ProblemSection'
 import HowItWorksSection from '@/components/landing/HowItWorksSection'
 import SrovnaniSection from '@/components/landing/SrovnaniSection'
+import CislaSection from '@/components/landing/CislaSection'
+import Pas from '@/components/landing/Pas'
 import AboutSection from '@/components/landing/AboutSection'
 import PartnersSection from '@/components/landing/PartnersSection'
 import TopicsSection from '@/components/landing/TopicsSection'
@@ -36,6 +38,8 @@ export default async function HomePage() {
     <div className="min-h-screen bg-cream">
       <SiteHeader plovouci />
       <HeroSection />
+      <Pas slova={['Bez schůzek', 'Do 48 hodin', 'Zdarma', 'V mobilu']} />
+      <CislaSection />
       <ProblemSection />
       <HowItWorksSection />
       <SrovnaniSection />
@@ -46,6 +50,7 @@ export default async function HomePage() {
       <PricingSection />
       <NovinkySection />
       <FaqSection />
+      <Pas tmavy zpet slova={['15 minut', 'Bez tlaku', 'Návrh na míru', 'Nic nepodepisujete']} />
       <CtaSection />
       <SiteFooter />
     </div>

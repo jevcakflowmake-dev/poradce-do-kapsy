@@ -16,7 +16,7 @@ export default function ProblemSection() {
           <h2 className="text-sm font-bold uppercase tracking-[0.2em] text-slate">Poznáváte se?</h2>
           <ul className="mt-8 divide-y divide-line">
             {OTAZKY.map((text) => (
-              <li key={text} className="py-6 md:py-8">
+              <li key={text} className="najezd py-6 md:py-8">
                 <p className="font-display text-h2 text-navy text-balance">{text}</p>
               </li>
             ))}

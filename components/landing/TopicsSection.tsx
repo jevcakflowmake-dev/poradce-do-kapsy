@@ -19,11 +19,11 @@ export default function TopicsSection() {
 
         <ul className="mt-10 md:mt-14 grid gap-5 md:grid-cols-3">
           {TEMATA.map((t) => (
-            <li key={t.cesta}>
+            <li key={t.cesta} className="najezd">
               <Link
                 href={t.cesta}
                 data-mereni-klik={t.udalost}
-                className="group block h-full rounded-card border border-line bg-surface shadow-card p-7 md:p-8 transition-colors hover:border-navy/40 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-mint/40"
+                className="group block h-full rounded-card border border-line bg-surface shadow-card p-7 md:p-8 transition-[border-color,translate] duration-200 hover:border-navy/40 hover:-translate-y-1 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-mint/40"
               >
                 <h3 className="font-display text-h3 text-navy">{t.nazev}</h3>
                 <p className="text-base text-slate mt-2 text-pretty">{t.popis}</p>
