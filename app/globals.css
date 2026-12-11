@@ -188,6 +188,17 @@ body {
     }
     @keyframes najezd { from { opacity: 0; translate: 0 2.5rem; } }
 
+    /* Podpis: tahy masky se odkrývají, jak sekce najíždí. Druhý tah začne,
+       až první skoro doběhne. pathLength=1 v SVG, proto délky 0–1. */
+    .podpis-tah {
+      stroke-dasharray: 1;
+      animation: podpis linear both;
+      animation-timeline: view();
+    }
+    .podpis-tah-1 { animation-range: entry 40% cover 38%; }
+    .podpis-tah-2 { animation-range: cover 34% cover 52%; }
+    @keyframes podpis { from { stroke-dashoffset: 1; } }
+
     /* Počítané číslo: cílová hodnota je ve vlastnosti --cil. */
     .pocitadlo {
       animation: pocitadlo linear both;

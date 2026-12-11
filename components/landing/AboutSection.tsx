@@ -1,5 +1,6 @@
 import Image from 'next/image'
 import { PORADCE, rokyPraxe } from '@/lib/poradce'
+import Podpis from '@/components/landing/Podpis'
 import { plural } from '@/lib/utils'
 
 /** Dnešek mimo komponentu – React Compiler nechce new Date() v renderu. */
@@ -68,6 +69,8 @@ export default function AboutSection() {
               </p>
               <p>Osobně se rád potkám, když o&nbsp;to budete stát. Spoustu věcí ale vyřešíme i&nbsp;bez schůzky.</p>
             </div>
+
+            <Podpis className="mt-6 h-36 w-auto text-navy md:h-44" />
 
             {/* Dvě fakta na přelétnutí očima. Číslo nahoře, popisek pod ním –
                 v kódu je popisek (dt) první, aby čtečka četla „Ve finančním
